@@ -1,0 +1,35 @@
+// highlight any item in enemy inventory green
+// by arcadia of sorrw
+
+#ifndef InventoryHook
+    #define InventoryHook 0x08B3AB9C
+#endif
+
+#ifndef jumpToHack
+    #define jumpToHack(offset) "SHORT $4800 $4700; POIN (offset|1)"
+#endif
+
+PUSH
+
+ALIGN 4
+GreenInventoryCode:
+#incbin "highlightanyitemgreen.dmp"
+// green, original droppable, normal return pointers
+POIN ((InventoryHook+0x20)|1) ((InventoryHook+0x0E)|1) ((InventoryHook+0xA8)|1)
+
+// define what enemies and items you want to be highlighted with the table below
+//
+// format is chapter ID, character ID, item ID and always leave the last one 0
+//
+// example below translates to chapter 1, breguet (character ID 46,) speedwing (item ID 5E)
+// this would make it so if breguet had a speedwing in any inventory slot it will be highlighted
+//
+// to define more entries copy and paste the example below and repeat as many times as needed
+
+BYTE 0x01 0x46 0x5E 0x00
+WORD 0
+
+ORG InventoryHook
+jumpToHack(GreenInventoryCode)
+
+POP
