@@ -1,7 +1,7 @@
 // arms scroll classic V2
 // vanilla s-rank compatibility: rank with highest wexp progresses to S
 // if unit is in a promoted class and every other weapon type is A, remaining ranks progress to A rank -1 wexp.
-// if multiple S rank mode is not on progresses all available weapon ranks to S
+// if multiple S rank mode is not on progresses equipped weapon's rank to S
 // version 2 update: unpromoted classes can no longer use arms scroll if they have A rank in their weapon type
 // version 2 update: added option to disallow trainees from using an arms scroll if they have C rank in their weapon type
 // if you're using the allow 3 or more trainees patch you must define your trainees classes to the table labled
