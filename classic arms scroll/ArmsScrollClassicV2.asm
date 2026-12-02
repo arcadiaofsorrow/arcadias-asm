@@ -63,6 +63,8 @@ ArmsScrollIERBridge:
     mov lr,r3
     .short 0xF800
 
+    bl ClearArmsScrollPendingStatus
+
     ldr r0,=Proc_ApplyItemAction
     mov r1,r7
     ldr r3,=NewBlocking6C
@@ -285,7 +287,6 @@ ArmsScrollConfig_ItemID:
 ArmsScrollConfig_PopupText:
     .word 0x00001587
 
-
 .org 0x420
 GetEligibleWeaponRankPtr:
     push {r4-r7,lr}
@@ -307,7 +308,6 @@ GetEligibleWeaponRankPtr_ItemLoop:
 
     mov r2,r0
 
-    //checks if units class can use weapon type and if so progress rank
     ldr r1,[r4,#0x04]
     add r1,#0x2C
     ldrb r1,[r1,r2]
@@ -322,11 +322,31 @@ GetEligibleWeaponRankPtr_ItemLoop:
     add r7,#0x28
     add r7,r2
 
+    bl IsArmsScrollTrainee
+    cmp r0,#0
+    beq GetEligibleWeaponRankPtr_CheckPromotion
+    ldrb r0,[r7]
+    cmp r0,#0x47
+    bhs GetEligibleWeaponRankPtr_Fail
+
+GetEligibleWeaponRankPtr_CheckPromotion:
+    ldrb r0,[r7]
+    cmp r0,#0xB5
+    blo GetEligibleWeaponRankPtr_CheckMultipleS
+    ldr r0,[r4,#0x04]
+    ldr r0,[r0,#0x28]
+    mov r1,#1
+    lsl r1,r1,#8
+    tst r0,r1
+    beq GetEligibleWeaponRankPtr_Fail
+
+GetEligibleWeaponRankPtr_CheckMultipleS:
     adr r0,ArmsScrollConfig_MultipleS
     ldrb r0,[r0]
     cmp r0,#1
     beq GetEligibleWeaponRankPtr_CheckNormalS
 
+    @ Look for an S rank in any OTHER weapon type.
     mov r1,r4
     add r1,#0x28
     mov r3,#0
@@ -376,4 +396,42 @@ GetEligibleWeaponRankPtr_End:
 ArmsScrollConfig_MultipleS:
     .byte 0x00
 .align 2
+
+.org 0x600
+ClearArmsScrollPendingStatus:
+    ldr r0,=0x0203A5DB
+    mov r1,#0
+    strb r1,[r0]
+    bx lr
+.align 2
 .pool
+
+.org 0x610
+IsArmsScrollTrainee:
+    adr r0,ArmsScrollConfig_TraineeCap
+    ldrb r1,[r0]
+    cmp r1,#0
+    beq ArmsScrollTrainee_No
+    ldr r1,[r4,#4]
+    ldrb r1,[r1,#4]
+    adr r0,ArmsScrollTraineeList
+ArmsScrollTrainee_Loop:
+    ldrb r3,[r0]
+    cmp r3,#0
+    beq ArmsScrollTrainee_No
+    cmp r3,r1
+    beq ArmsScrollTrainee_Yes
+    add r0,#1
+    b ArmsScrollTrainee_Loop
+ArmsScrollTrainee_Yes:
+    mov r0,#1
+    bx lr
+ArmsScrollTrainee_No:
+    mov r0,#0
+    bx lr
+.align 2
+.org 0x650
+ArmsScrollConfig_TraineeCap:
+    .word 1
+ArmsScrollTraineeList:
+    //installer appends the zero-terminated list at +0x654.
