@@ -358,10 +358,6 @@ AdvanceWeaponRanks_FindNext:
     cmp r0,#0
     bne AdvanceWeaponRanks_NormalAll
 
-    // Vanilla mode: promote the highest accessible A+ weapon that
-    // is still below S. Existing S ranks are excluded from selection.
-    // If no sub-S A+ weapon exists, advance accessible lower ranks.
-
     // if vanilla is defined, promote the highest A rank while excluding
     // S ranks. if sub-S A rank exists, advance lower ranks normally
     ldr r0,[sp,#4]
