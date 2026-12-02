@@ -285,6 +285,7 @@ ArmsScrollConfig_ItemID:
 ArmsScrollConfig_PopupText:
     .word 0x00001587
 
+
 .org 0x420
 GetEligibleWeaponRankPtr:
     push {r4-r7,lr}
@@ -305,6 +306,18 @@ GetEligibleWeaponRankPtr_ItemLoop:
     bhi GetEligibleWeaponRankPtr_NextItem
 
     mov r2,r0
+
+    //checks if units class can use weapon type and if so progress rank
+    ldr r1,[r4,#0x04]
+    add r1,#0x2C
+    ldrb r1,[r1,r2]
+    ldr r3,[r4,#0x00]
+    add r3,#0x14
+    ldrb r3,[r3,r2]
+    orr r1,r3
+    cmp r1,#0
+    beq GetEligibleWeaponRankPtr_NextItem
+
     mov r7,r4
     add r7,#0x28
     add r7,r2
@@ -359,8 +372,8 @@ GetEligibleWeaponRankPtr_End:
 .align 2
 .pool
 
-// left over from my original implementation that was configured exclusively for my rom
 .org 0x5F0
 ArmsScrollConfig_MultipleS:
     .byte 0x00
 .align 2
+.pool
