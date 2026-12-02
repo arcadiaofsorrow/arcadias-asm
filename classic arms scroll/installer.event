@@ -34,8 +34,8 @@ ArmsScrollCode:
 #incbin "ArmsScrollClassicV2.dmp"
 
 ArmsScrollTraineeClassList:
-BYTE 0x3D 0x3E 0x3E 0x??
-// if you're using the allow 3 or more trainees patch, define your additional trainee classes here
+BYTE 0x?? 0x?? 0x??
+// if you're using the allow 3 or more trainees patch, define all your trainnee classes here
 BYTE 0x00 // required terminator
 ALIGN 4
 
