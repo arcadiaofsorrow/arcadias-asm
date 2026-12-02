@@ -477,7 +477,6 @@ AdvanceWeaponRanks_ToA:
 .pool
 
 
-// left over from my original implementation that was configured exclusively for my rom
 .org 0x5F0
 ArmsScrollConfig_MultipleS:
     .byte 0x00
