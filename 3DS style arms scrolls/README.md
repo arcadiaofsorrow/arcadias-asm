@@ -1,5 +1,5 @@
 
-#configuration and installation instructions
+# configuration and installation instructions
 
 1. open up installer.event in your notepad app and then replace the ?? in the screen shot below with the item ID from the item list for your arms scroll.
 
