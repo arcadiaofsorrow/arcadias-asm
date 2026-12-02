@@ -28,12 +28,6 @@ ArmsScrollCode:
 #incbin "ArmsScrollClassic.dmp"
 POP
 
-PUSH
-ALIGN 4
-ArmsScrollCode:
-#incbin "ArmsScroll_Rework_MultiS_EligibleInventory.dmp"
-POP
-
 // applies values defined by user above in the asm
 PUSH
 ORG (ArmsScrollCode + 0x400)
