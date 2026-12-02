@@ -1,7 +1,11 @@
-// arms scroll classic
+// arms scroll classic V2
 // vanilla s-rank compatibility: rank with highest wexp progresses to S
-// if every other weapon type is A, remaining ranks progress to A rank -1 wexp
-// if multiple S rank macro not defined progresses all available weapon ranks to S
+// if unit is in a promoted class and every other weapon type is A, remaining ranks progress to A rank -1 wexp.
+// if multiple S rank mode is not on progresses all available weapon ranks to S
+// version 2 update: unpromoted classes can no longer use arms scroll if they have A rank in their weapon type
+// version 2 update: added option to disallow trainees from using an arms scroll if they have C rank in their weapon type
+// if you're using the allow 3 or more trainees patch you must define your trainees classes to the table labled
+// ArmsScrollTraineeClassList below
 // by arcadiaofsorrow
 
 #define ARMSCROLL_ITEM_ID                 0x??
@@ -19,14 +23,21 @@
 #define ARMSCROLL_MULTIPLE_S_RANK_PATCH   0
 // if you have the multiple S rank patch installed change to 1, otherwise leave at 0
 
-#define ARMSCROLL_IER_TABLE_BASE          0x08B2B2D4
-#define ARMSCROLL_IER_ENTRY_SIZE          20
+#define ARMSCROLL_TRAINEE_RANK_CAP 1
+// keep at one if you want trainee's rank to cap at C, change to 0 if you'd like it to exceed
 
-PUSH
+#define ARMSCROLL_IER_TABLE_BASE   0x08B2B2D4
+#define ARMSCROLL_IER_ENTRY_SIZE  20
+
 ALIGN 4
 ArmsScrollCode:
-#incbin "ArmsScrollClassic.dmp"
-POP
+#incbin "ArmsScrollClassicV2.dmp"
+
+ArmsScrollTraineeClassList:
+BYTE 0x3D 0x3E 0x3E 0x??
+// if you're using the allow 3 or more trainees patch, define your additional trainee classes here
+BYTE 0x00 // required terminator
+ALIGN 4
 
 // applies values defined by user above in the asm
 PUSH
@@ -41,26 +52,29 @@ BYTE ARMSCROLL_MULTIPLE_S_RANK_PATCH
 
 ORG (ArmsScrollCode + 0x5F0)
 BYTE ARMSCROLL_MULTIPLE_S_RANK_PATCH
+
+ORG (ArmsScrollCode + 0x650)
+WORD ARMSCROLL_TRAINEE_RANK_CAP
 POP
 
 // registers IER entry defined above
 PUSH
 ORG (ARMSCROLL_IER_TABLE_BASE + (ARMSCROLL_IER_ENTRY * ARMSCROLL_IER_ENTRY_SIZE))
-POIN (ArmsScrollCode + 0x001) // Map usability
-POIN (ArmsScrollCode + 0x041) // Prep usability
-POIN 0x0802905D               // Existing vanilla callback
-POIN (ArmsScrollCode + 0x081) // Map IER bridge
+POIN (ArmsScrollCode + 0x001)
+POIN (ArmsScrollCode + 0x041) 
+POIN 0x0802905D              
+POIN (ArmsScrollCode + 0x081)
 WORD 0x00000000
 POP
 
 // prep screen dispatchers
 PUSH
 ORG 0x08A191A8
-POIN (ArmsScrollCode + 0x381) // End callback dispatcher
+POIN (ArmsScrollCode + 0x381)
 
 ORG 0x08A191B0
-POIN (ArmsScrollCode + 0x281) // Init dispatcher
+POIN (ArmsScrollCode + 0x281)
 
 ORG 0x08A191B8
-POIN (ArmsScrollCode + 0x321) // Loop dispatcher
+POIN (ArmsScrollCode + 0x321)
 POP
