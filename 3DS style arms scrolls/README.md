@@ -20,3 +20,9 @@ the empty section that starts at entry # 39. 39 is the first free entry so if yo
 that's it! if you followed the instructions correctly the item you defined in the installer.event should now be usable as a 3DS style arms scroll:D
 
 <img width="500" height="332" alt="onmapv2" src="https://github.com/user-attachments/assets/b91cd076-798e-4670-8300-1a0e9102c934" /> <img width="500" height="330" alt="prepv2" src="https://github.com/user-attachments/assets/521bd9ef-30dc-4a0f-b611-aca007af15f0" />
+
+with multi s rank off
+
+<img width="500" height="333" alt="armsscroll" src="https://github.com/user-attachments/assets/aec4825b-c8b4-4425-bdd5-d47ecce866dc" /> <img width="500" height="331" alt="armscroll1" src="https://github.com/user-attachments/assets/1278335d-1cf8-44b5-bf17-72e42fc28eb0" />
+
+with multi s rank on
