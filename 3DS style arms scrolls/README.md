@@ -8,7 +8,7 @@ since i was already updating the 3DS version i decided to go ahead and take the 
 3. make a entry in the text editor that will appear in the pop up when the arms scroll is used, do the same thing you did with the item ID and IER entry in the installer.event.
 if you are using the patch that allows S rank in multiple weapon types change the 0 here to 1, if you're not then leave it as is.
 
-4. if you don't want trainees to use the arms scroll to exceed C rank in their weapon type change the 1 to a 0, if you do want to cap them at C rank until they promote change to 0. additionally, if you are using the patch that allows the addition of new trainee classes define the class IDS in the table labeled "ArmsScrollTraineeClassList:"
+4. if you don't want trainees to use the arms scroll to exceed C rank in their weapon type change the 1 to a 0, if you do want them to be able to exceed C rank before promotion change to 0. additionally, if you are using the patch that allows the addition of new trainee classes define the class IDS in the table labeled "ArmsScrollTraineeClassList:"
 
 5. configuration is now done so save your changes in installer.event and navigate to the advanced editor menu in FEBuilder. click the insert EA button near the bottom left. select installer.event from your file explorer in the select file section and then click the big "Load Script" button and wait for the confirmation that the patch was installed.
 
