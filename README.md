@@ -1,4 +1,4 @@
-# arcadias-asm
+# arcadias asm
 i'm arcadia and i make asm patches for febuilder bc builder users deserve fun too
 
 unless vanilla compatibility is explicitly stated all of my patches requires the most recent version of skill system for FEBuilder to work
