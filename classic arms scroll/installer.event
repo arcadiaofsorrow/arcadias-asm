@@ -1,4 +1,4 @@
-// arms scroll classic V3 now with lyn compatibility
+// arms scroll classic V2 now with lyn compatibility
 // vanilla s-rank compatibility rank with highest wexp progresses to S if unit is in a promoted class and every other weapon type is A, remaining ranks progress to A rank -1 wexp.
 // if multiple S rank macro not defined progresses all available weapon ranks to S
 // version 2 update: unpromoted classes can no longer use arms scroll if they have A rank in their weapon type
@@ -10,8 +10,8 @@
 // replace ?? with the item ID you want to serve as your arms scroll
 
 #define ARMSCROLL_IER_ENTRY 0x??
-// replace ?? with the IER table entry you want to use for your arms scroll functionality (IERevamp_Table in FEBuilder patches, free entries start at 39, make sure to write the entry
-// number you use for this down so you don't overwrite it with anything else later on)
+// replace ?? with the IER table entry you want to use for your arms scroll functionality (IERevamp_Table in FEBuilder patches, free entries start at 39,
+// make sure to write the entry number you use for this down so you don't overwrite it with anything else later on)
 
 #define ARMSCROLL_POPUP_TEXT 0x????
 // replace ???? with the text id you want to show up on the item use confirmation pop up eg. Weapon Rank Increased!
@@ -21,13 +21,13 @@
 
 #define ARMSCROLL_TRAINEE_RANK_CAP 1
 // keep at one if you want trainee's rank to cap at C, change to 0 if you'd like it to exceed
-// if you're using the allow more trainees FEBuilder patch, replace 3E, 3D and 47 where it says "ArmsSCrollTraineeClassList" below with your own trainee class IDs, otherwise leave untouched
+// if you're using the allow more trainees FEBuilder patch, replace 3E, 3D and 47 where it says "ArmsSCrollTraineeClassList" below with your own trainee class IDs, otherwise leave untouche
 
 #define ARMSCROLL_IER_TABLE_BASE 0x08B2B2D4
 #define ARMSCROLL_IER_ENTRY_SIZE 20
 
 ALIGN 4
-#include "ArmsScrollV3.lyn.event"
+#include "ArmsScrollClassicV2.lyn.event"
 
 ALIGN 4
 ArmsScrollConfig_ItemID:
@@ -57,8 +57,11 @@ POP
 PUSH
 ORG 0x08A191A8
 POIN PrepArmsScrollEndDispatcher
+
 ORG 0x08A191B0
 POIN PrepArmsScrollInitDispatcher
+
 ORG 0x08A191B8
 POIN PrepArmsScrollLoopDispatcher
 POP
+
