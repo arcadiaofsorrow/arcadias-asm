@@ -1,10 +1,8 @@
 .thumb
-.text
 
 .align 2
 .global GreenInventoryItems
-.thumb_func
-
+.type GreenInventoryItems, %function
 GreenInventoryItems:
     push {r3}
     ldr r2, [r7, #0xC]
@@ -25,9 +23,7 @@ GreenInventoryItems:
     lsr r0, r0, #24
     lsl r0, r0, #16
     orr r1, r0
-    // table format:chapter, character, item, reserved
-    adr r3, GreenInventoryConfig
-    add r3, #12
+    ldr r3, =GreenInventoryItemTable
 
 Search:
     ldr r0, [r3]
@@ -36,7 +32,7 @@ Search:
     beq OriginalCheck
     cmp r0, r1
     bne Search
-    adr r3, GreenInventoryConfig
+    ldr r3, =GreenInventoryReturnPointers
     ldr r0, [r3, #0]
     b Return
 
@@ -46,12 +42,12 @@ OriginalCheck:
     lsl r1, r1, #5
     and r0, r1
     beq Normal
-    adr r3, GreenInventoryConfig
+    ldr r3, =GreenInventoryReturnPointers
     ldr r0, [r3, #4]
     b Return
 
 Normal:
-    adr r3, GreenInventoryConfig
+    ldr r3, =GreenInventoryReturnPointers
     ldr r0, [r3, #8]
 
 Return:
@@ -62,6 +58,3 @@ Return:
 .pool
 
 ChapterIndex: .word 0x0202BCFE
-GreenInventoryConfig:
-// installer changes 3 pointers and table so keep it at end of file
-
