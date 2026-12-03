@@ -1,10 +1,9 @@
-
 .thumb
 .align 2
 
 // supply inventory
 .global SupplyDurabilityHook
-.thumb_func
+.type SupplyDurabilityHook, %function
 SupplyDurabilityHook:
     cmp r2, #0xFF
     beq SupplyContinue
@@ -19,9 +18,8 @@ SupplyCallR3:
 .pool
 
 // prep inventory
-.org 0x40
 .global PrepDurabilityHook
-.thumb_func
+.type PrepDurabilityHook, %function
 PrepDurabilityHook:
     cmp r2, #0xFF
     beq PrepContinue
@@ -38,8 +36,8 @@ PrepCallR3:
 .pool
 
 // item use/attack menu
-.org 0x5C
-.align 2
+.global DrawItemMenuCommandHook
+.type DrawItemMenuCommandHook, %function
 DrawItemMenuCommandHook:
     cmp r2, #0xFF
     beq ItemMenuSkipDurability
@@ -59,8 +57,8 @@ ItemMenuCallR3:
 .pool
 
 // stat screen
-.org 0x80
-.align 2
+.global BlankStatScreenDurability
+.type BlankStatScreenDurability, %function
 BlankStatScreenDurability:
     ldr r0, [r6, #8]
     mov r1, #8
@@ -81,8 +79,8 @@ StatScreenInfiniteDurability:
 .pool
 
 // convoy inventory
-.org 0xA0
-.align 2
+.global BlankConvoyDurability
+.type BlankConvoyDurability, %function
 BlankConvoyDurability:
     cmp r2, #0xFF
     beq ConvoySkipDraw
@@ -102,10 +100,9 @@ ConvoyResume:
     .word 0x0809D3F1
 
 // pick units prep screen menu
-.org 0xC0
 .align 2
 .global PickUnitsDurabilityHook
-.thumb_func
+.type PickUnitsDurabilityHook, %function
 PickUnitsDurabilityHook:
     mov r1, r5
     push {r0-r3}
