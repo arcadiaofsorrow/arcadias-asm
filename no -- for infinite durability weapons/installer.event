@@ -5,28 +5,20 @@
     #define jumpToHack(offset) "SHORT $4B00 $4718; POIN (offset|1)"
 #endif
 
-#define RID_Supply   (RID_Code+0x00)
-#define RID_Prep     (RID_Code+0x40)
-#define RID_Item     (RID_Code+0x5C)
-#define RID_Stat     (RID_Code+0x80)
-#define RID_Convoy   (RID_Code+0xA0)
-#define RID_PickUnits (RID_Code+0xC0)
-
 ALIGN 4
-RID_Code:
-#incbin "infinitedurabilitydisplay.dmp"
+#include "infinitedurabilitydisplay.lyn.event"
 
 PUSH
 ORG $09B7F0
-jumpToHack(RID_Supply)
+jumpToHack(SupplyDurabilityHook)
 ORG $09A05C
-jumpToHack(RID_Prep)
+jumpToHack(PrepDurabilityHook)
 ORG $0168B4
-jumpToHack(RID_Item)
+jumpToHack(DrawItemMenuCommandHook)
 ORG $016A74
-jumpToHack(RID_Stat)
+jumpToHack(BlankStatScreenDurability)
 ORG $09D3E8
-jumpToHack(RID_Convoy)
+jumpToHack(BlankConvoyDurability)
 ORG $09AAB0
-jumpToHack(RID_PickUnits)
+jumpToHack(PickUnitsDurabilityHook)
 POP
