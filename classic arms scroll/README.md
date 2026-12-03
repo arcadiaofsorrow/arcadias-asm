@@ -1,4 +1,4 @@
-since i was already updating the 3DS version i decided to go ahead and take the suggestion of juan.je7 in the discord and make a version that works like arms scrolls did prior to the 3DS ie. they only progress the weapon rank of the equipped weapon. supports configuration for use with or without the multiple S rank weapons patch as well as integration with the allow more trainee classes so trainees can't use arms scrolls past C rank.
+since i was already updating the 3DS version i decided to go ahead and take the suggestion of juan.je7 in the discord and make a version that works like arms scrolls did prior to the 3DS ie. they only progress the weapon rank of the equipped weapon. supports configuration for use with or without the FEBuilder multiple S rank weapons patch as well as integration with the allow more trainee classes patch so trainees can't use arms scrolls past C rank.
 
 # configuration and installation
 
