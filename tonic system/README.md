@@ -8,7 +8,7 @@ this patch supports 9 tonics in total (strength, magic, skill, speed, luck, defe
 2. in installer.event in your notepad application and replace the "??" with the item ID's that you already set each type of tonic to in the first step.
 3. next replace the "??" with the IER table entry you want to use for your arms scroll functionality (IERevamp_Table in FEBuilder patches, free entries start at 39, make sure to write the entry number you use for this down so you don't overwrite it with anything else later on
 4. replace the ???? with the text editor entry ID you want to show up when a tonic is used in preps eg. Temp Stat Increase!
-5. Navigate to the "Insert EA" button on the Advanced Editors menu of FEBuilder and select the file "InstallTonicSystem.event" from your file explorer in the resulting pop up screen and then click the big Load Script button to install the entire patch to your ROM.
+5. Navigate to the "Insert EA" button on the Advanced Editors menu of FEBuilder and select the "installer.event" from your file explorer in the resulting pop up screen and then click the big Load Script button to install the entire patch to your ROM.
 
 Once you've done that you're all done! The item ID's you defined in the installer.event should now function as modern FE style tonics:D
 <img width="500" height="332" alt="tonic1" src="https://github.com/user-attachments/assets/aa634a6d-a2fd-4e0b-b847-c6cb970c50ae" /> <img width="500" height="335" alt="c22889b8f170e382c63f1d7bc6da9c5d5d9cdb15" src="https://github.com/user-attachments/assets/9166615b-89a7-431e-80fa-ae30b387c08c" />
