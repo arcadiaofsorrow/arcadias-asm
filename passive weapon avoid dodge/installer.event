@@ -1,0 +1,37 @@
+// passive weapon avoid/dodge
+// by arcadiaofsorrow
+
+#include "EAstdlib.event"
+
+#ifndef HACK_INSTALLATION
+#define HACK_INSTALLATION
+#define jumpToHack(offset) "BYTE 0x00 0x4B 0x18 0x47; POIN (offset|0x1)"
+#endif
+
+ALIGN 4
+#include "WeaponAvoidDodge.lyn.event"
+
+// BattleLoadAvoid hook
+PUSH
+ORG 0x2ABE4
+jumpToHack(NewBattleLoadAvoid)
+
+// BattleLoadDodge hook
+ORG 0x2AC54
+jumpToHack(NewBattleLoadDodge)
+POP
+
+// signed-byte weapon modifiers so that unlisted item IDs remain zero
+#define WeaponAvoid(id, value) "PUSH; ORG (WeaponAvoidTable+(id)); BYTE (value); POP"
+#define WeaponDodge(id, value) "PUSH; ORG (WeaponDodgeTable+(id)); BYTE (value); POP"
+
+// define weapon avoid/dodge values below
+// fromat is: WeaponAvoid/Dodge, weapon item ID, avoid/dodge value
+// supports negative values, put "-" in front of the number if you want the avoid/dodge value to be a penalty instead of a buff
+// example below gives the rapier (item ID 09) +10 avoid and -5 crit avoid
+
+WeaponAvoid(0x09, 10)
+WeaponDodge(0x09, -5)
+
+WeaponAvoid(0x??, ??)
+WeaponDodge(0x??, ??)
