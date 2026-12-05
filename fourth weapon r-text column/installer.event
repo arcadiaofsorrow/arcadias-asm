@@ -1,0 +1,42 @@
+// fourth weapon r-text column
+// original concept by GigaExcalibur
+// compatible with my passive weapon avoid/dodge patch
+// if passive weapon avoid/dodge is not installed will only show any def/res modifiers applied through FEBuilder stat boost table
+// if passive weapon avoid/dodge is installed will show avoid/dodge values instead
+// if a weapon has both passive avoid/dodge and def/res values assigned to it avoid/dodge will supersede and def/res values should probably be noted in weapon description
+// by arcadiaofsorrow
+
+#include "EAstdlib.event"
+
+#ifndef HACK_INSTALLATION
+#define HACK_INSTALLATION
+#define jumpToHack(offset) "BYTE 0x00 0x4B 0x18 0x47; POIN (offset|1)"
+#endif
+
+// if you're using my passive weapon avoid/dodge patch replaace 10FF and 10FE with your rom's own text IDs to display for avo/dodge in the fourth column. mine are "Avo" and "CAvo"
+#define AVO_LABEL_TEXT_ID 0x10FF // replace 10FF with your own rom's text editor ID if using passive weapon avoid/dodge patch
+#define DGE_LABEL_TEXT_ID 0x10FE // replce 10FE with your own rom's text editor ID if using passive avoid/dodge patch
+#define DEF_LABEL_TEXT_ID 0x04EF
+#define RES_LABEL_TEXT_ID 0x04F0
+
+ALIGN 4
+#include "WeaponPassiveStatsColumn.lyn.event"
+
+PUSH
+ORG AvoLabelTextId
+SHORT AVO_LABEL_TEXT_ID
+ORG DgeLabelTextId
+SHORT DGE_LABEL_TEXT_ID
+ORG DefLabelTextId
+SHORT DEF_LABEL_TEXT_ID
+ORG ResLabelTextId
+SHORT RES_LABEL_TEXT_ID
+
+// skillsystem help box intergration hooks
+ORG 0x89C40
+jumpToHack(PassiveLabelHook)
+ORG 0x89CD4
+jumpToHack(PassiveStatsHook)
+ORG 0x891AC
+jumpToHack(HelpDialog_CalcStringWidthAndHeight)
+POP
