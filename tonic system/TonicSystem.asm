@@ -555,8 +555,8 @@ TonicLoadSuspendState:
 .type TonicSaveStateCommon, %function
 TonicSaveStateCommon:
     push {r4-r6, lr}
-    lsl r4, r0, #0                  /* EMS chunk buffer */
-    ldr  r5, =TonicState        /* runtime state */
+    lsl r4, r0, #0
+    ldr  r5, =TonicState
     cmp r1, #0x48
     bne TonicSaveDone
     mov r6, #0
