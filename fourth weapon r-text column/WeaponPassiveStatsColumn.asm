@@ -1,3 +1,4 @@
+
 .thumb
 .align 2
 
@@ -31,7 +32,7 @@ PassiveLabelHook:
     ldr r3, =0x0500
     bl InsertStringById
     mov r0, r4
-    mov r1, #0x61
+    mov r1, #0x5C
     mov r2, #8
     ldr r3, =0x0502
     bl InsertStringById
@@ -48,7 +49,7 @@ PassiveLabelHook:
     ldr r3, =0x04F4
     bl InsertStringById
     mov r0, r4
-    mov r1, #0x61
+    mov r1, #0x59
     mov r2, #8
     ldr r3, =0x0501
     bl InsertStringById
@@ -61,18 +62,18 @@ PassiveLabelHook:
     beq DrawDefResLabels
     b ReturnLabels
 
-DrawAvoidDodgeLabels:  @ Avo / Dge labels.
+DrawAvoidDodgeLabels:
     ldr r3, =AvoLabelTextId
     ldrh r3, [r3]
     mov r0, r4
     sub r0, #8
-    mov r1, #0x90
+    mov r1, #0x88
     mov r2, #8
     bl InsertStringById
     ldr r3, =DgeLabelTextId
     ldrh r3, [r3]
     mov r0, r4
-    mov r1, #0x90
+    mov r1, #0x88
     mov r2, #8
     bl InsertStringById
     b ReturnLabels
@@ -128,7 +129,7 @@ PassiveStatsHook:
     asr r0, r0, #24
     mov r3, r0
     mov r0, r4
-    mov r1, #0x80
+    mov r1, #0x78
     mov r2, #7
     bl DrawSignedValue
 
@@ -151,7 +152,7 @@ PassiveStatsHook:
     asr r0, r0, #24
     mov r3, r0
     mov r0, r6
-    mov r1, #0x51
+    mov r1, #0x4D
     mov r2, #7
     bl DrawSignedValue
 
@@ -161,7 +162,7 @@ PassiveStatsHook:
     asr r0, r0, #24
     mov r3, r0
     mov r0, r6
-    mov r1, #0x80
+    mov r1, #0x78
     mov r2, #7
     bl DrawSignedValue
 
@@ -431,7 +432,16 @@ DrawSignedValue:
     mov r3, r0
     mov r0, r4
     mov r1, r5
+
     sub r1, #0x08
+    cmp r7, #10
+    blo DrawMinusSign
+    sub r1, #0x08
+    cmp r7, #100
+    blo DrawMinusSign
+    sub r1, #0x08
+
+DrawMinusSign:
     mov r2, r6
     call_abs 0x08004481
 
