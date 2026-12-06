@@ -1,4 +1,6 @@
 .thumb
+.align 2
+
 .equ gActionData,0x0203A958
 .equ GetUnitStruct,0x08019431
 .equ ValidateUnitItem,0x08018995
@@ -12,7 +14,8 @@
 .equ TileMap_FillRect,0x080D74A9
 .equ BG_EnableSyncByMask,0x08001FAD
 
-.org 0x000
+.global ArmsScrollMapUsability
+.type ArmsScrollMapUsability, %function
 ArmsScrollMapUsability:
     mov r0,r4
     bl CanUseArmsScroll
@@ -21,7 +24,8 @@ ArmsScrollMapUsability:
 .align 2
 .pool
 
-.org 0x040
+.global ArmsScrollPrepUsability
+.type ArmsScrollPrepUsability, %function
 ArmsScrollPrepUsability:
     mov r0,r5
     bl CanUseArmsScroll
@@ -30,45 +34,39 @@ ArmsScrollPrepUsability:
 .align 2
 .pool
 
-.org 0x080
+.global ArmsScrollIERBridge
+.type ArmsScrollIERBridge, %function
 ArmsScrollIERBridge:
     push {r4-r7,lr}
     mov r7,r6
     bl ExecArmsScroll
-
     mov r0,#0x5A
     ldr r3,=m4aSongNumStart
     mov lr,r3
     .short 0xF800
-
-    adr r0,ArmsScrollConfig_ItemID
+    ldr r0,=ArmsScrollConfig_ItemID
     ldrb r0,[r0]
     ldr r3,=GetItemIconId
     mov lr,r3
     .short 0xF800
     mov r4,r0
-
-    adr r0,ArmsScrollConfig_PopupText
+    ldr r0,=ArmsScrollConfig_PopupText
     ldr r0,[r0]
     ldr r3,=GetStringFromIndex
     mov lr,r3
     .short 0xF800
     mov r2,r0
-
     mov r0,r7
     mov r1,r4
     ldr r3,=StartMapItemPopup
     mov lr,r3
     .short 0xF800
-
     bl ClearArmsScrollPendingStatus
-
     ldr r0,=Proc_ApplyItemAction
     mov r1,r7
     ldr r3,=NewBlocking6C
     mov lr,r3
     .short 0xF800
-
     pop {r4-r7}
     pop {r0}
     ldr r3,=0x0802FFA3
@@ -76,7 +74,6 @@ ArmsScrollIERBridge:
 .align 2
 .pool
 
-.org 0x100
 ExecArmsScroll:
     push {r4-r7,lr}
     ldr r4,=gActionData
@@ -99,17 +96,16 @@ ExecArmsScroll:
 .align 2
 .pool
 
-.org 0x180
 CanUseArmsScroll:
     mov r1,#0
     b ProcessRanks
 
-.org 0x200
 AdvanceWeaponRanks:
     mov r1,#1
     b ProcessRanks
 
-.org 0x280
+.global PrepArmsScrollInitDispatcher
+.type PrepArmsScrollInitDispatcher, %function
 PrepArmsScrollInitDispatcher:
     push {r4-r7,lr}
     mov r7,r0
@@ -125,44 +121,35 @@ PrepArmsScrollInitDispatcher:
     mov r1,r0
     lsl r1,r1,#24
     lsr r1,r1,#24
-
-    adr r2,ArmsScrollConfig_ItemID
+    ldr r2,=ArmsScrollConfig_ItemID
     ldrb r2,[r2]
     cmp r1,r2
     bne PrepArmsScrollInit_Vanilla
-
     sub sp,#4
     str r0,[sp,#0]
-
     mov r0,r5
     bl AdvanceWeaponRanks
-
     mov r0,r5
     mov r1,r6
     ldr r3,=ValidateUnitItem
     mov lr,r3
     .short 0xF800
-
     mov r0,r7
     mov r1,#0x0E
     mov r2,#0x0E
-    adr r3,ArmsScrollConfig_PopupText
+    ldr r3,=ArmsScrollConfig_PopupText
     ldr r3,[r3]
     ldr r4,=0x0809CD15
     mov lr,r4
     .short 0xF800
-
     mov r0,#0x78
     str r0,[r7,#0x2C]
-
     ldr r0,=0x41524D53
     str r0,[r7,#0x50]
-
     mov r0,#0x5A
     ldr r3,=0x080D01FD
     mov lr,r3
     .short 0xF800
-
     add sp,#4
     pop {r4-r7}
     pop {r0}
@@ -176,7 +163,8 @@ PrepArmsScrollInit_Vanilla:
 .align 2
 .pool
 
-.org 0x320
+.global PrepArmsScrollLoopDispatcher
+.type PrepArmsScrollLoopDispatcher, %function
 PrepArmsScrollLoopDispatcher:
     ldr r1,[r0,#0x2C]
     mov r2,#0
@@ -191,20 +179,18 @@ PrepArmsScrollLoop_Vanilla:
 .align 2
 .pool
 
-.org 0x380
+.global PrepArmsScrollEndDispatcher
+.type PrepArmsScrollEndDispatcher, %function
 PrepArmsScrollEndDispatcher:
     ldr r1,[r0,#0x50]
     ldr r2,=0x41524D53
     cmp r1,r2
     bne PrepArmsScrollEnd_Vanilla
-
     push {r4,lr}
     mov r4,r0
-
     ldr r3,=0x0809CF8D
     mov lr,r3
     .short 0xF800
-
     ldr r0,=0x02024044
     mov r1,#0x1C
     mov r2,#1
@@ -212,31 +198,19 @@ PrepArmsScrollEndDispatcher:
     ldr r4,=TileMap_FillRect
     mov lr,r4
     .short 0xF800
-
     mov r0,#4
     ldr r3,=BG_EnableSyncByMask
     mov lr,r3
     .short 0xF800
-
     pop {r4}
     pop {r0}
     bx r0
-
 PrepArmsScrollEnd_Vanilla:
     ldr r3,=0x0809CF8D
     bx r3
-
 .align 2
 .pool
 
-.org 0x400
-ArmsScrollConfig_ItemID:
-    .byte 0xDC
-.align 2
-ArmsScrollConfig_PopupText:
-    .word 0x00001587
-
-.org 0x420
 ProcessRanks:
     push {r4-r7,lr}
     sub sp,#24
@@ -293,7 +267,7 @@ RankLoop:
     blo RankNormal
     cmp r1,#0xFB
     bne RankNext
-    adr r0,ArmsScrollConfig_MultipleS
+    ldr r0,=ArmsScrollConfig_MultipleS
     ldrb r0,[r0]
     cmp r0,#0
     bne RankNormal
@@ -337,7 +311,6 @@ RankNext:
     pop {r4-r7}
     pop {r1}
     bx r1
-
 GetRankCap:
     push {lr}
     bl IsArmsScrollTrainee
@@ -362,11 +335,6 @@ CapReturn:
 .align 2
 .pool
 
-.org 0x5F0
-ArmsScrollConfig_MultipleS:
-    .byte 0
-.align 2
-.org 0x600
 ClearArmsScrollPendingStatus:
     ldr r0,=0x0203A5DB
     mov r1,#0
@@ -375,15 +343,14 @@ ClearArmsScrollPendingStatus:
 .align 2
 .pool
 
-.org 0x610
 IsArmsScrollTrainee:
-    adr r0,ArmsScrollConfig_TraineeCap
+    ldr r0,=ArmsScrollConfig_TraineeCap
     ldrb r1,[r0]
     cmp r1,#0
     beq ArmsScrollTrainee_No
     ldr r1,[r4,#4]
     ldrb r1,[r1,#4]
-    adr r0,ArmsScrollTraineeList
+    ldr r0,=ArmsScrollTraineeClassList
 ArmsScrollTrainee_Loop:
     ldrb r3,[r0]
     cmp r3,#0
@@ -399,9 +366,4 @@ ArmsScrollTrainee_No:
     mov r0,#0
     bx lr
 .align 2
-.org 0x650
-ArmsScrollConfig_TraineeCap:
-    .word 1
-ArmsScrollTraineeList:
-    //installer appends the zero-terminated list at +0x654.
-
+.pool
