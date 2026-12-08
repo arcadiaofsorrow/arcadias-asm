@@ -1,0 +1,255 @@
+// fates staves (hexing rod, enfeeble and entrap)
+// by arcadiaofsorrow
+// icon display by vesly
+// hp bars with warnings cache by circles and tequila
+// configuration is kind of long so i've put ** next to any instructions that are absolutley necessary for the average user
+// other configurable options are on a case by case basis for users who may have done more extensive and advanced changes to their ROM
+
+#define FS_INSTALL_HEXING_ROD
+#define FS_INSTALL_ENFEEBLE
+#define FS_INSTALL_ENTRAP
+// ** type // in front of the stave type if you don't want to install that specific one, otherwise leave untouched
+
+#define FS_HEX_IER       0x??
+#define FS_ENFEEBLE_IER  0x??
+#define FS_ENTRAP_IER    0x??
+// ** replace ?? with the IER table entry you want associated with all 3 types of staves. if you're not installing a certain one type // in front of it.
+// if you don't know what IER is and aren't sure what your free slots are, search IERevamp_Table in the FEbuilder patches menu and scroll down until you start to see free entries. free entries start at 39 so if you haven't used IER
+// so if you haven't used IER for anything else you can start there.
+// label these in the comment section in FEBuilder so you remember which one is which!
+
+#define FS_IER_TABLE             0xB2B2D4
+#define FS_MAXHP_MODIFIER_TABLE  0xB7EC0C
+#define FS_PHASE_DEBUFF_TAIL     0xB3DBC4
+// these addresses are confirmed for skill system version 20220703 (the most up to date version) don't change them unless you need to and know what you're doing
+
+#define FS_ENABLE_ICONS
+#define FS_HEX_TILE            0x65
+#define FS_ENFEEBLE_TILE       0x29
+// ** this next one is if you want the purple heart and downward red arrow to show up on the map sprite for units under the affects of hexing rod and enfeeble
+// you MUST have vesly's "icon display" patch installed PRIOR to installation of fates staves for these to work
+// without this option enabled all staff effects and status screen text still work
+// by default this is disabled. delete the // in front of "#define FS_ENABLE_ICONS" if you want to disable it
+
+//#define FS_AUTO_ANIMATIONS
+// remove the // in front of "#define FS_AUTO_ANIMATIONS" if you want to use the default animations for status staves from vanilla insead of being able to assign them different ones through FEBuilder
+// most people don't so i left it disabled by default
+// disclaimer: fates staves only supports on map animations, no proper battle animations as of right now sorry:(
+
+#define FS_INSTALL_SYSTEM_ICON_SHEET
+// this is if you've added custom icons to your system icons sheet to be used with vesly's icon display patch
+// if you have type // in front of "#define FS_INSTALL_SYSTEM_ICON_SHEET" to not install the bundled system icons image
+// most people will want it so i left it enabled by default
+
+#define FS_HEXED_TEXT            0x0000
+#define FS_ENFEEBLE_TEXT         0x0000
+#define FS_ENABLE_CONDITION_SCREEN
+// if you want to change the text that shows up on the status screen next to condition when under the affects of hexing rod or enfeeble (hexed and feeble by defualt) replace 0000 with the text editor id of the text you want to appear
+// otherwise leave untouched
+
+#define FS_MSS_HOOK              0xB3A394
+#define FS_MSS_COUNTER_TILE      0x02003E8C
+// modular stat screen page 1 hook for skill systems 20220703
+// most people don't, but if you've done any customization or repointing of your page 1 mss you can update the hook and status turn counter destination with this
+
+#define FS_HEXED_RTEXT           0x10FF
+#define FS_FEEBLE_RTEXT          0x10FE
+#define FS_ENABLE_CONDITION_RTEXT
+// ** replace both 10FF and 10FE with your r-text descriptions for hexing rod and enfeeble conditions on the status screen
+// if you don't it will just use whatever is in those entires in the text editor currently
+
+#define FS_MSS_RTEXT_POINTER     0xB3C064
+#define FS_ORIGINAL_RTEXT_GETTER  0x08088A2D
+// modular stat screen help box pointer and getter for skill systems 20220703
+// most people don't, but if you've done any customization or repointing of this you can update the pointer and getter here
+
+#define FS_ENABLE_HP_BAR_FIX
+#define FS_HPBAR_HOOK            0xB310F4
+// optional fix for skill systems 20220703's bundled HP bars with warnings cache patch by circles and tequila
+// without it hexing rods will show the opponent's hp bar at half even if its full
+// if your HP bars with warnings version differs from the current one type // in front of "#define FS_ENABLE_HP_BAR_FIX" to disable this fix
+// most people don't so i left it enabled by default
+
+// configuration done the rest of this is actual installation
+#ifdef FS_INSTALL_HEXING_ROD
+#define FS_HEX_MASK 1
+#define FS_HAS_MISS_GUARD
+#define FS_HAS_STATUS_STAFF
+#else
+#define FS_HEX_MASK 0
+#ifdef FS_INSTALL_ENTRAP
+#define FS_HAS_MISS_GUARD
+#endif
+#ifdef FS_INSTALL_ENFEEBLE
+#define FS_HAS_STATUS_STAFF
+#endif
+#endif
+#ifdef FS_INSTALL_ENFEEBLE
+#define FS_ENFEEBLE_MASK 2
+#else
+#define FS_ENFEEBLE_MASK 0
+#endif
+#ifdef FS_INSTALL_ENTRAP
+#define FS_ENTRAP_MASK 4
+#define FS_HAS_ANY_STAFF
+#else
+#define FS_ENTRAP_MASK 0
+#ifdef FS_HAS_STATUS_STAFF
+#define FS_HAS_ANY_STAFF
+#endif
+#endif
+
+ALIGN 4
+#include "FatesStaves.lyn.event"
+
+ALIGN 4
+#ifndef FS_INSTALL_HEXING_ROD
+#define FS_HEX_IER 0x00
+#endif
+
+#ifndef FS_INSTALL_ENFEEBLE
+#define FS_ENFEEBLE_IER 0x00
+#endif
+
+#ifndef FS_INSTALL_ENTRAP
+#define FS_ENTRAP_IER 0x00
+#endif
+
+FSConfig:
+BYTE FS_HEX_TILE FS_ENFEEBLE_TILE 0 0
+WORD 0
+BYTE FS_HEX_IER FS_ENFEEBLE_IER FS_ENTRAP_IER (FS_HEX_MASK+FS_ENFEEBLE_MASK+FS_ENTRAP_MASK)
+SHORT FS_HEXED_TEXT FS_ENFEEBLE_TEXT
+POIN (FS_MSS_HOOK+0x3D)
+WORD FS_MSS_COUNTER_TILE
+POIN (FS_HPBAR_HOOK+0x11)
+SHORT FS_HEXED_RTEXT FS_FEEBLE_RTEXT
+WORD FS_ORIGINAL_RTEXT_GETTER
+
+ALIGN 4
+FSStatusAnimEntry:
+SHORT 0 2 0xFFFE 0
+POIN FSStatusMapAnimProc
+WORD 0
+
+FSStatusMapAnimProc:
+WORD 2
+POIN FSAssignedMapAnimStart
+WORD 0xE 0
+WORD 0 0
+
+FSEntrapAnimEntry:
+SHORT 0 2 0xFFFE 0
+POIN FSEntrapMapAnimProc
+WORD 0
+
+FSEntrapMapAnimProc:
+WORD 2
+POIN FSPrepareEntrapMapDestination
+WORD 2
+POIN FSAssignedMapAnimStart
+WORD 0xE 0
+WORD 2
+POIN EntrapMapAnimFinish
+WORD 0 0
+
+PUSH
+
+#ifdef FS_INSTALL_HEXING_ROD
+ORG (FS_IER_TABLE + FS_HEX_IER*20)
+POIN HexRodUsability
+WORD 0x0802A100
+POIN HexRodTargeting HexRodEffect
+WORD 0
+#endif
+
+#ifdef FS_INSTALL_ENFEEBLE
+ORG (FS_IER_TABLE + FS_ENFEEBLE_IER*20)
+POIN EnfeebleUsability
+WORD 0x0802A100
+POIN EnfeebleTargeting EnfeebleEffect
+WORD 0
+#endif
+
+#ifdef FS_INSTALL_ENTRAP
+ORG (FS_IER_TABLE + FS_ENTRAP_IER*20)
+POIN EntrapUsability
+WORD 0x0802A100
+POIN EntrapTargeting EntrapEffect
+WORD 0
+#endif
+
+#ifdef FS_INSTALL_HEXING_ROD
+ORG FS_MAXHP_MODIFIER_TABLE+4
+WORD 0x08B7EC44 0x08B7ECBC
+POIN HexHPModifier-1 // ModularStatGetter uses even pointers (XOR 1 before BX).
+#endif
+
+#ifdef FS_INSTALL_ENFEEBLE
+ORG FS_PHASE_DEBUFF_TAIL
+SHORT 0x4A00 0x4710
+POIN DebuffTickTail
+#endif
+
+#ifdef FS_HAS_STATUS_STAFF
+#ifdef FS_ENABLE_ICONS
+ORG 0x27930
+SHORT 0x4B00 0x4718
+POIN StatusBossPriority
+
+ORG 0x279F4
+SHORT 0x4A00 0x4710
+POIN StatusDrawTile
+
+#ifdef FS_INSTALL_SYSTEM_ICON_SHEET
+ORG 0x156AC
+POIN FSSystemIcons
+#endif
+#endif
+
+#ifdef FS_ENABLE_CONDITION_SCREEN
+ORG FS_MSS_HOOK
+SHORT 0x4B00 0x4718
+POIN StatusConditionDraw
+#ifdef FS_ENABLE_CONDITION_RTEXT
+ORG FS_MSS_RTEXT_POINTER
+POIN StatusConditionRText
+#endif
+#endif
+
+#endif // FS_HAS_STATUS_STAFF
+
+#ifdef FS_INSTALL_HEXING_ROD
+#ifdef FS_ENABLE_HP_BAR_FIX
+ORG FS_HPBAR_HOOK
+SHORT 0x4B00 0x4718
+POIN StatusHPBarMax
+#endif
+#endif
+
+#ifdef FS_HAS_MISS_GUARD
+ORG 0x81260
+SHORT 0x4B00 0x4718
+POIN StaffMissRoundScript
+#endif
+
+#ifdef FS_HAS_ANY_STAFF
+#ifdef FS_AUTO_ANIMATIONS
+ORG 0x78214
+SHORT 0x4B00 0x4718
+POIN StaffAnimAssociation
+#endif
+#endif
+
+POP
+
+#ifdef FS_HAS_STATUS_STAFF
+#ifdef FS_ENABLE_ICONS
+#ifdef FS_INSTALL_SYSTEM_ICON_SHEET
+ALIGN 4
+FSSystemIcons:
+#incbin "systemicons.lz"
+ALIGN 4
+#endif
+#endif
+#endif
