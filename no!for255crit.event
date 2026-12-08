@@ -1,0 +1,17 @@
+// simple inline patch that modifies hp bars with warnings cache to not apply ! bubble to weapons with 255 crit (weapons unable to crit)
+// by arcadiaofsorrow
+
+PUSH
+
+ORG 0xB311B6
+SHORT 0xD11C
+
+ORG 0xB311D8
+SHORT 0xD10B
+
+ORG 0xB311E4
+SHORT 0xDD01 0x28FF 0xD105 0x3502
+SHORT 0x2D26 0xDDE4 0xE002 0x2701
+SHORT 0xE000 0x2702
+
+POP
