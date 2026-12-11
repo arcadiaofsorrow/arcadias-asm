@@ -1,8 +1,11 @@
 
+
 .thumb
 .align 2
 
 // supply inventory
+.global SupplyDurabilityHook
+.type SupplyDurabilityHook, %function
 SupplyDurabilityHook:
     cmp r2, #0xFF
     beq SupplyContinue
@@ -13,26 +16,32 @@ SupplyContinue:
     bx r3
 SupplyCallR3:
     bx r3
+
 .align 2
 .pool
 
 // prep inventory
+.global PrepDurabilityHook
+.type PrepDurabilityHook, %function
 PrepDurabilityHook:
     cmp r2, #0xFF
     beq PrepContinue
     ldr r3, =0x08004B95
     bl PrepCallR3
 PrepContinue:
-    .short 0x3608
+    add r6, #0x8
     ldr r0, [sp, #8]
     ldr r3, =0x0809A065
     bx r3
 PrepCallR3:
     bx r3
+
 .align 2
 .pool
 
 // item use/attack menu
+.global DrawItemMenuCommandHook
+.type DrawItemMenuCommandHook, %function
 DrawItemMenuCommandHook:
     cmp r2, #0xFF
     beq ItemMenuSkipDurability
@@ -48,37 +57,43 @@ ItemMenuEmptyItem:
     bx r3
 ItemMenuCallR3:
     bx r3
+
 .align 2
 .pool
 
 // stat screen
+.global BlankStatScreenDurability
+.type BlankStatScreenDurability, %function
 BlankStatScreenDurability:
     ldr r0, [r6, #8]
-    .short 0x2108 // movs r1, #8
+    mov r1, #0x8
     tst r0, r1
     bne StatScreenInfiniteDurability
 
-    .short 0x1C38 // adds r0, r7, #0
-    .short 0x3018 // adds r0, #0x18
-    .short 0x1C21 // adds r1, r4, #0
-    .short 0x2216 // movs r2, #0x16
+    add r0, r7, #0
+    add r0, #0x18
+    add r1, r4, #0
+    mov r2, #0x16
     ldr r3, =0x08016A7D
     bx r3
 
 StatScreenInfiniteDurability:
     ldr r3, =0x08016ABD
     bx r3
+
 .align 2
 .pool
 
 // convoy inventory
+.global BlankConvoyDurability
+.type BlankConvoyDurability, %function
 BlankConvoyDurability:
     cmp r2, #0xFF
     beq ConvoySkipDraw
     ldr r3, ConvoyDrawNumber
     bl ConvoyCallR3
 ConvoySkipDraw:
-    .short 0x3601 // adds r6, #1
+    add r6, #0x1
     ldr r0, [sp, #4]
     ldr r3, ConvoyResume
     bx r3
@@ -91,15 +106,16 @@ ConvoyResume:
     .word 0x0809D3F1
 
 // pick units prep screen menu
-.align 2
+.global PickUnitsDurabilityHook
+.type PickUnitsDurabilityHook, %function
 PickUnitsDurabilityHook:
-    .short 0x1C29 // adds r1, r5, #0
+    add r1, r5, #0
     push {r0-r3}
-    .short 0x1C20 // adds r0, r4, #0
+    add r0, r4, #0
     ldr r3, =0x0801756D
     bl PickUnitsCallR3
 
-    .short 0x2108 // movs r1, #0x08
+    mov r1, #0x8
     tst r0, r1
     bne PickUnitsSkipDurability
 
@@ -112,7 +128,7 @@ PickUnitsSkipDurability:
     pop {r0-r3}
 
 PickUnitsResume:
-    .short 0x2080 // movs r0, #0x80
+    mov r0, #0x80
     ldr r3, =0x0809AAB9
     bx r3
 
@@ -121,10 +137,11 @@ PickUnitsCallR3:
 .align 2
 .pool
 
-.align 2
-//droppable item when inventory full
+// dropped item acquisition when inventory full
+.global DropDurabilityHook
+.type DropDurabilityHook, %function
 DropDurabilityHook:
-    .short 0x0019 // movs r1,r3
+    lsl r1, r3, #0
     cmp r2,#0xff
     beq DropSkip
     ldr r3,=0x08004b95
@@ -135,13 +152,16 @@ DropSkip:
     bx r3
 DropCall:
     bx r3
+
 .align 2
 .ltorg
 
-// small trade preview menu
+// little trade preview window
+.global TradePreviewDurabilityHook
+.type TradePreviewDurabilityHook, %function
 TradePreviewDurabilityHook:
-    .short 0x0038 // movs r0,r7
-    .short 0x2102 // movs r1,#2
+    lsl r0, r7, #0
+    mov r1, #0x2
     cmp r2,#0xff
     beq TradeSkip
     ldr r3,=0x08004b95
@@ -151,18 +171,20 @@ TradeSkip:
     bx r3
 TradeCall:
     bx r3
+
 .align 2
 .ltorg
 
-.align 2
-//long boys
+//big boys
+.global LongDurability
+.type LongDurability, %function
 LongDurability:
     cmp r2,#0xff
     beq LongInfinite
     ldr r3,=0x08004b95
     bl LongCall
-    .short 0x003B // movs r3,r7
-    .short 0x331A // adds r3,#0x1a
+    lsl r3, r7, #0
+    add r3, #0x1A
     ldr r2,=0x08016955
     bx r2
 LongInfinite:
@@ -170,12 +192,15 @@ LongInfinite:
     bx r3
 LongCall:
     bx r3
+
 .align 2
 .ltorg
 
 // steal target list
+.global StealDurability
+.type StealDurability, %function
 StealDurability:
-    .short 0x0029 // movs r1,r5
+    lsl r1, r5, #0
     cmp r2,#0xff
     beq StealSkip
     ldr r3,=0x08004b95
@@ -186,21 +211,24 @@ StealSkip:
     bx r3
 StealCall:
     bx r3
+
 .align 2
 .ltorg
 
 // hammerne menu
+.global HammerneDurability
+.type HammerneDurability, %function
 HammerneDurability:
-    .short 0x0030 // movs r0,r6
+    lsl r0, r6, #0
     ldr r3,=0x0801756d
     bl HammerneCall
-    .short 0x2108 // movs r1,#8
+    mov r1, #0x8
     tst r0,r1
     bne HammerneInfinite
     ldr r1,[sp,#0x14]
-    .short 0x0048 // lsls r0,r1,#1
+    lsl r0, r1, #1
     add r0,r8
-    .short 0x0029 // movs r1,r5
+    lsl r1, r5, #0
     ldr r3,=0x08034efd
     bx r3
 HammerneInfinite:
@@ -208,13 +236,16 @@ HammerneInfinite:
     bx r3
 HammerneCall:
     bx r3
+
 .align 2
 .ltorg
 
 // convoy row redraw
+.global ConvoyRowDurability
+.type ConvoyRowDurability, %function
 ConvoyRowDurability:
-    .short 0x0020 // movs r0,r4
-    .short 0x0029 // movs r1,r5
+    lsl r0, r4, #0
+    lsl r1, r5, #0
     cmp r2,#0xff
     beq ConvoyRowSkip
     ldr r3,=0x08004b95
@@ -224,12 +255,15 @@ ConvoyRowSkip:
     bx r3
 ConvoyRowCall:
     bx r3
+
 .align 2
 .ltorg
 
-// bonus claim item list
+// bonus claim item menu
+.global BonusClaimDurability
+.type BonusClaimDurability, %function
 BonusClaimDurability:
-    .short 0x0021 // movs r1,r4
+    lsl r1, r4, #0
     cmp r2,#0xff
     beq BonusClaimSkip
     ldr r3,=0x08004b95
@@ -243,3 +277,4 @@ BonusClaimCall:
 
 .align 2
 .ltorg
+
