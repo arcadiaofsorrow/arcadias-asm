@@ -21,4 +21,21 @@ ORG $09D3E8
 jumpToHack(BlankConvoyDurability)
 ORG $09AAB0
 jumpToHack(PickUnitsDurabilityHook)
+
+ORG $016A00
+SHORT $4900 $4708
+POIN (DropDurabilityHook|1)
+ORG $034D08
+jumpToHack(TradePreviewDurabilityHook)
+
+ORG $01694C
+jumpToHack(LongDurability)
+ORG $034E04
+jumpToHack(StealDurability)
+ORG $034EF4
+jumpToHack(HammerneDurability)
+ORG $09D514
+jumpToHack(ConvoyRowDurability)
+ORG $0B097C
+jumpToHack(BonusClaimDurability)
 POP
