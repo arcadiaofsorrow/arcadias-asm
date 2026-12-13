@@ -1,4 +1,4 @@
-since i was already updating the 3DS version i decided to go ahead and take the suggestion of juan.je7 in the discord and make a version that works like arms scrolls did prior to the 3DS ie. they only progress the weapon rank of the equipped weapon. this one has the same ability to define in the installer if you’re using the S rank in multiple weapon types patch and will adjust the usability accordingly.
+this patch adds the functionality for an arms scroll stat booster that increases all a units current weapon ranks by 1. you can configure which entry in the item list acts as an arms scroll (as well as the IER table entry and the text ID of the use confirmation pop up) in the included installer.event.
 
 # configuration and installation
 1. open up installer.event in your notepad app and then replace the ?? with the item ID from the item list for your arms scroll.
