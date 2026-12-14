@@ -1,0 +1,200 @@
+// stat screen bonuses and debuffs breakdown
+// most configurables are for advanced users with signficant modifications to their ROMs, there's really no reason to mess with them if you don't have a reason to
+// i cannot confirm that the RAM regions this patch reserves aren't already used by patches written by other community members (although most FEBuilder compatible patches don't)  
+// by arcadiaofsorrow
+
+#ifndef STAT_EFFECT_RTEXT_V015
+#define STAT_EFFECT_RTEXT_V015
+
+// since skillsys doesn't store the source debuffs come from, i had to utilize free RAM space to do so
+// this might not have compatiblity with other patches that don't come bundled with FEBuilder skillsys so i included an option to disable it
+// i figure most people will want this and won't have conflicts so it is on by default
+// to disable change the 1 next to "DS_ENABLE" to 0
+#define DS_ENABLE 1
+// reserves the ram areas if option above is enabled. you can change the address if you have reallocated this RAM space
+// not necessary to touch if you have the option disabled or haven't messed with your RAM allocation at all (most people haven't)
+#define DS_SHADOW_BASE 0x0203F540 // 0x440 bytes: weapon IDs and seal bits
+#define DS_META_BASE 0x0203FA40 // 0x220 bytes: effective magnitudes
+
+// related to above options but instead of storing the debuff sources it tracks them during gameplay with expanded modular save
+// EMS comes bundled with the newest version of FEBuilder skillsys but if you have a different version or other conflicts with EMS you can disable it here by changing the 1 next to "DS_EMS_PRESENT" and "DS_EMS_ENABLE" to 0
+// most people won't so i left it on by default
+#define DS_EMS_PRESENT 1
+#define DS_EMS_ENABLE 1
+// reserve 0x668 bytes from this offset within each suspend block. the active EMS chunk table is checked for overlap at runtime
+// you can change this if you have a reason to but if not don't touch it
+#define DS_EMS_SUSPEND_OFFSET 0x2810
+
+// defines what value shows for each rally type
+// no need to touch this if you haven't adjusted the values of your rallies at all
+#define SE_RALLY_STR 4
+#define SE_RALLY_MAG 4
+#define SE_RALLY_SKL 4
+#define SE_RALLY_SPD 4
+#define SE_RALLY_LCK 4
+#define SE_RALLY_DEF 4
+#define SE_RALLY_RES 4
+#define SE_RALLY_MOV 1
+#define SE_RALLY_SPECTRUM 2
+
+// only relevant if you're utilizing the above options and atp you know what you're doing
+// don't touch otherwise
+#define SE_GET_DEBUFF_ENTRY 0x08B3DC39
+#define SE_NODE_STR 0x08A00BC4
+#define SE_NODE_MAG 0x08A00BE0
+#define SE_NODE_SKL 0x08A00BFC
+#define SE_NODE_SPD 0x08A00C18
+#define SE_NODE_LCK 0x08A00C34
+#define SE_NODE_DEF 0x08A00C50
+#define SE_NODE_RES 0x08A00C6C
+#define SE_NODE_MOV 0x08A00C88
+#define SE_NODE_HP 0x08A00BA8
+
+#define DS_DEBUFF_BASE 0x0203F100
+#define DS_TABLE_SIZE 0x440
+#define DS_WEAPON_OLD_HOOK 0xB3DA30
+#define DS_WEAPON_NEW_HOOK 0xB6AD7C
+#define DS_SEAL_HOOK 0xB6AD28
+#define DS_CLEAR_HOOK 0xB3DC10
+#define DS_INIT_GETTER_LITERAL 0xB3DB34
+#define DS_RELOAD_GETTER_LITERAL 0xB3DB5C
+#define DS_DECAY_GETTER_LITERAL 0xB3DBDC
+
+#define DS_WEAPON_OLD_ITEM_LITERAL 0x08B3DB0C
+#define DS_WEAPON_NEW_ITEM_LITERAL 0x08B6AE9C
+#define DS_WEAPON_OLD_TABLE_LITERAL 0x08B3DB10
+#define DS_WEAPON_NEW_TABLE_LITERAL 0x08B6AEA4
+
+#define DS_EMS_SAVE_HOOK 0xB83938
+#define DS_EMS_LOAD_HOOK 0xB83944
+#define DS_EMS_DEBUFF_RAM_LITERAL 0x08B83E30
+#define DS_EMS_SAVE_TABLE_LITERAL 0x08B84364
+#define DS_EMS_LOAD_TABLE_LITERAL 0x08B843A4
+#define DS_EMS_BLOCK_SIZE_LITERAL 0x08B834EE
+#define DS_EMS_DEBUFF_OFFSET 0x237E
+
+#if DS_ENABLE
+ALIGN 4
+#include "DebuffSources.lyn.event"
+
+ALIGN 4
+DS_DebuffBase:
+WORD DS_DEBUFF_BASE
+DS_TableSize:
+WORD DS_TABLE_SIZE
+DS_ShadowBase:
+WORD DS_SHADOW_BASE
+DS_MetaBase:
+WORD DS_META_BASE
+DS_GetEntry:
+WORD SE_GET_DEBUFF_ENTRY
+DS_WeaponOldContinue:
+WORD ((DS_WEAPON_OLD_HOOK + 8) | 0x08000001)
+DS_WeaponNewContinue:
+WORD ((DS_WEAPON_NEW_HOOK + 8) | 0x08000001)
+DS_SealContinue:
+WORD ((DS_SEAL_HOOK + 8) | 0x08000001)
+DS_ClearContinue:
+WORD ((DS_CLEAR_HOOK + 8) | 0x08000001)
+DS_WeaponOldItemLiteral:
+WORD DS_WEAPON_OLD_ITEM_LITERAL
+DS_WeaponNewItemLiteral:
+WORD DS_WEAPON_NEW_ITEM_LITERAL
+DS_WeaponOldTableLiteral:
+WORD DS_WEAPON_OLD_TABLE_LITERAL
+DS_WeaponNewTableLiteral:
+WORD DS_WEAPON_NEW_TABLE_LITERAL
+DS_EmsEnable:
+WORD DS_EMS_ENABLE
+DS_EmsDebuffRamLiteral:
+WORD DS_EMS_DEBUFF_RAM_LITERAL
+DS_EmsSaveTableLiteral:
+WORD DS_EMS_SAVE_TABLE_LITERAL
+DS_EmsLoadTableLiteral:
+WORD DS_EMS_LOAD_TABLE_LITERAL
+DS_EmsDebuffOffset:
+WORD DS_EMS_DEBUFF_OFFSET
+DS_EmsShadowOffset:
+WORD DS_EMS_SUSPEND_OFFSET
+DS_EmsBlockSizeLiteral:
+WORD DS_EMS_BLOCK_SIZE_LITERAL
+
+PUSH
+
+ORG DS_WEAPON_OLD_HOOK
+SHORT 0x4B00 0x4718
+WORD (DS_WeaponOldHook | 0x08000001)
+ORG DS_WEAPON_NEW_HOOK
+SHORT 0x4B00 0x4718
+WORD (DS_WeaponNewHook | 0x08000001)
+ORG DS_SEAL_HOOK
+SHORT 0x4B00 0x4718
+WORD (DS_SealHook | 0x08000001)
+ORG DS_CLEAR_HOOK
+SHORT 0x4B00 0x4718
+WORD (DS_ClearAllHook | 0x08000001)
+ORG DS_INIT_GETTER_LITERAL
+WORD (DS_EntryClearHook | 0x08000001)
+ORG DS_RELOAD_GETTER_LITERAL
+WORD (DS_EntryClearHook | 0x08000001)
+ORG DS_DECAY_GETTER_LITERAL
+WORD (DS_EntryDecayHook | 0x08000001)
+
+POP
+
+#if DS_EMS_PRESENT
+PUSH
+ORG DS_EMS_SAVE_HOOK
+SHORT 0x4B00 0x4718
+WORD (DS_SaveLegacyDebuffs | 0x08000001)
+ORG DS_EMS_LOAD_HOOK
+SHORT 0x4B00 0x4718
+WORD (DS_LoadLegacyDebuffs | 0x08000001)
+POP
+#endif
+#endif
+
+ALIGN 4
+#include "StatEffectRText.lyn.event"
+
+ALIGN 4
+StatEffect_GetDebuffs:
+WORD SE_GET_DEBUFF_ENTRY
+StatEffect_NodeTable:
+WORD SE_NODE_STR SE_NODE_MAG SE_NODE_SKL SE_NODE_SPD
+WORD SE_NODE_LCK SE_NODE_DEF SE_NODE_RES SE_NODE_MOV SE_NODE_HP
+StatEffect_RallyAmounts:
+BYTE SE_RALLY_STR SE_RALLY_MAG SE_RALLY_SKL SE_RALLY_SPD
+BYTE SE_RALLY_LCK SE_RALLY_DEF SE_RALLY_RES SE_RALLY_MOV
+StatEffect_SpectrumAmount:
+BYTE SE_RALLY_SPECTRUM
+
+ALIGN 4
+StatEffect_PassiveMask:
+WORD 0x00800000 // legacy passive inventory attribute
+StatEffect_WeaponMask:
+WORD 0x00000001 // generic fallback weapon attribute
+
+ALIGN 4
+StatEffect_NameGlyphTableLiteral:
+WORD 0x08003D1C // stock FE8U talk-font table pointer literal
+StatEffect_SourceGetter:
+#if DS_ENABLE
+WORD (DS_GetSources | 0x08000001)
+#else
+WORD 0
+#endif
+
+ALIGN 4
+PUSH
+
+ORG 0x88F24
+SHORT 0x4B00 0x4718
+POIN StatEffect_SizeHook
+ORG 0x8A080
+SHORT 0x4B00 0x4718
+POIN StatEffect_DrawHook
+SHORT 0x46C0 0x46C0
+
+POP
+#endif
