@@ -1,0 +1,57 @@
+// terran bonuses on stat screen
+// by arcadiaofsorrow
+
+#ifndef TERRAIN_STAT_SCREEN_FE8U
+#define TERRAIN_STAT_SCREEN_FE8U
+
+// stat screen offset, no need to change this unless you have a reason to
+#ifndef TERRAIN_STAT_DEF_POINTER
+#define TERRAIN_STAT_DEF_POINTER 0xB3A73C
+#endif
+#ifndef TERRAIN_STAT_RES_POINTER
+#define TERRAIN_STAT_RES_POINTER 0xB3A740
+#endif
+
+// original getters
+#ifndef TERRAIN_STAT_ORIGINAL_DEF
+#define TERRAIN_STAT_ORIGINAL_DEF 0x08019251
+#endif
+#ifndef TERRAIN_STAT_ORIGINAL_RES
+#define TERRAIN_STAT_ORIGINAL_RES 0x08019271
+#endif
+
+// rom data pointers and terrain ids
+#ifndef TERRAIN_STAT_MAP_MAIN_PROC
+#define TERRAIN_STAT_MAP_MAIN_PROC 0x0859A1F0
+#endif
+#ifndef TERRAIN_STAT_TERRAIN_COUNT
+#define TERRAIN_STAT_TERRAIN_COUNT 0x41
+#endif
+
+ALIGN 4
+#include "TerrainStatScreen.lyn.event"
+
+ALIGN 4
+TerrainStat_OriginalDef:
+WORD TERRAIN_STAT_ORIGINAL_DEF
+
+TerrainStat_OriginalRes:
+WORD TERRAIN_STAT_ORIGINAL_RES
+
+TerrainStat_MapMainProc:
+WORD TERRAIN_STAT_MAP_MAIN_PROC
+
+TerrainStat_TerrainCount:
+SHORT TERRAIN_STAT_TERRAIN_COUNT
+
+ALIGN 4
+PUSH
+
+ORG TERRAIN_STAT_DEF_POINTER
+POIN TerrainStat_Def
+ORG TERRAIN_STAT_RES_POINTER
+POIN TerrainStat_Res
+
+POP
+
+#endif
