@@ -385,6 +385,44 @@ DS_Helper_OriginalSeal:
 .align 2
 .ltorg
 
+.global DS_EnfeebleHook
+.type DS_EnfeebleHook, %function
+DS_EnfeebleHook:
+    push {r4-r7,lr}
+    ldr r6,=0x0203A536
+    ldrb r6,[r6]
+    bl DS_Helper_GetEntry
+    lsl r4,r0,#0
+    bl DS_Helper_ReadRaw
+    lsl r5,r0,#0
+    lsl r0,r4,#0
+    bl DS_Helper_OriginalEnfeeble
+    lsl r7,r0,#0
+    lsl r0,r4,#0
+    bl DS_Helper_ReadRaw
+    lsl r2,r0,#0
+    lsl r0,r4,#0
+    lsl r1,r5,#0
+    ldr r3,=0x04444444
+    lsl r4,r6,#0
+    bl DS_Helper_UpdateSources
+    lsl r0,r7,#0
+    pop {r4-r7,pc}
+
+.align 2
+.ltorg
+
+.global DS_Helper_OriginalEnfeeble
+.type DS_Helper_OriginalEnfeeble, %function
+DS_Helper_OriginalEnfeeble:
+    push {r4-r5,lr}
+    ldr r3,=DS_EnfeebleContinue
+    ldr r3,[r3]
+    bx r3
+
+.align 2
+.ltorg
+
 .global DS_Helper_UpdateSources
 .type DS_Helper_UpdateSources, %function
 DS_Helper_UpdateSources:
@@ -1055,6 +1093,7 @@ DS_Helper_CallR3:
 .global DS_WeaponOldContinue
 .global DS_WeaponNewContinue
 .global DS_SealContinue
+.global DS_EnfeebleContinue
 .global DS_ClearContinue
 .global DS_WeaponOldItemLiteral
 .global DS_WeaponNewItemLiteral
@@ -1068,4 +1107,3 @@ DS_Helper_CallR3:
 .global DS_EmsDebuffOffset
 .global DS_EmsShadowOffset
 .global DS_EmsBlockSizeLiteral
-
