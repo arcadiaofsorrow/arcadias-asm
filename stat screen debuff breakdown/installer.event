@@ -1,11 +1,10 @@
 // stat screen bonuses and debuffs breakdown
 // most configurables are for advanced users with signficant modifications to their ROMs, there's really no reason to mess with them if you don't have a reason to
-// i cannot confirm that the RAM regions this patch reserves aren't already used by patches written by other community members (although most FEBuilder compatible patches don't)  
-// my terrain bonuses display, tonic system and enfeeble from fates staves patches are supported for this one and if they are in use in your project they will be detected automatically
+// i cannot confirm that the RAM regions this patch reserves aren't already used by patches written by other community members (although most FEBuilder compatible patches don't) // both my terrain bonuses display and tonic system patches are supported for this one and if they are in use in your project they will be detected automatically
 // by arcadiaofsorrow
 
-#ifndef STAT_EFFECT_RTEXT_V016
-#define STAT_EFFECT_RTEXT_V016
+#ifndef STAT_EFFECT_RTEXT_V019
+#define STAT_EFFECT_RTEXT_V019
 
 // since skillsys doesn't store the source debuffs come from, i had to utilize free RAM space to do so
 // this might not have compatiblity with other patches that don't come bundled with FEBuilder skillsys so i included an option to disable it
@@ -28,7 +27,7 @@
 #define DS_EMS_SUSPEND_OFFSET 0x2810
 
 // defines what value shows for each rally type
-// no need to touch this if you haven't adjusted the values of your rallies at al
+// no need to touch this if you haven't adjusted the values of your rallies at all
 #define SE_RALLY_STR 4
 #define SE_RALLY_MAG 4
 #define SE_RALLY_SKL 4
@@ -78,7 +77,7 @@
 #define DS_EMS_BLOCK_SIZE_LITERAL 0x08B834EE
 #define DS_EMS_DEBUFF_OFFSET 0x237E
 
-// actuual installation stuff
+// installation stuff
 #if DS_ENABLE
 ALIGN 4
 #include "DebuffSources.lyn.event"
@@ -100,6 +99,9 @@ DS_WeaponNewContinue:
 WORD ((DS_WEAPON_NEW_HOOK + 8) | 0x08000001)
 DS_SealContinue:
 WORD ((DS_SEAL_HOOK + 8) | 0x08000001)
+// The original legacy getter has its live deployment table literal at +0x18.
+DS_GetterTableLiteral:
+WORD (SE_GET_DEBUFF_ENTRY + 0x17)
 DS_ClearContinue:
 WORD ((DS_CLEAR_HOOK + 8) | 0x08000001)
 DS_WeaponOldItemLiteral:
@@ -145,18 +147,24 @@ ORG DS_RELOAD_GETTER_LITERAL
 WORD (DS_EntryClearHook | 0x08000001)
 ORG DS_DECAY_GETTER_LITERAL
 WORD (DS_EntryDecayHook | 0x08000001)
+
 POP
 
-// wrap the existing EMS callbacks, never replace its chunk table
-#if DS_EMS_PRESENT
 PUSH
 
+ORG (SE_GET_DEBUFF_ENTRY - 0x08000001)
+SHORT 0xB40C 0x4B01 0x4718 0x46C0
+WORD (DS_GetEntryHook | 0x08000001)
+
+POP
+
+#if DS_EMS_PRESENT
+PUSH
 ORG DS_EMS_SAVE_HOOK
 SHORT 0x4B00 0x4718
 WORD (DS_SaveLegacyDebuffs | 0x08000001)
 ORG DS_EMS_LOAD_HOOK
 SHORT 0x4B00 0x4718
-
 WORD (DS_LoadLegacyDebuffs | 0x08000001)
 POP
 #endif
@@ -182,7 +190,6 @@ StatEffect_PassiveMask:
 WORD 0x00800000 // legacy passive inventory attribute
 StatEffect_WeaponMask:
 WORD 0x00000001 // generic fallback weapon attribute
-
 ALIGN 4
 StatEffect_NameGlyphTableLiteral:
 WORD 0x08003D1C // stock FE8U talk-font table pointer literal
