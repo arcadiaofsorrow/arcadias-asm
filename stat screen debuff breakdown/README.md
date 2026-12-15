@@ -1,6 +1,6 @@
 this is a patch i've been cooking for a while and after a few all nighters it's finally done. inspired by modern fire emblems stat descriptions r-text this patch will show a  breakdown any skill system's related stat bonus or debuff's values and their sources in the stat's r-text help box.
 
-bonuses and penalties that are tracked by default include: rallies, items and weapons with stat bonuses or penalties assigned through FEBuilder's stat booster table, weapons with debuffs assigned, seal skills and if you have my terrain bonus stat screen display or tonic system installed it will display those as well. right now it doesn't support enfeeble for my fates staves patch but that will change in the future.
+bonuses and penalties that are tracked by default include: rallies, items and weapons with stat bonuses or penalties assigned through FEBuilder's stat booster table, weapon weight, seal skills, weapons with debuffs assigned, and if you have my terrain bonus stat screen display, tonic system or enfeeble from fates staves patches installed it will display those as well.
 
 since FEBuilder skillsys doesn't store the source that applied negative value debuffs i had to reserve a free RAM region for this patch to track those. i cannot confirm the RAM region i reserved isn't used by any other community patches so if you have any doubts double check before installing.
 
