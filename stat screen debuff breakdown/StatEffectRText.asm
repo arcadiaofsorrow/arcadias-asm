@@ -123,7 +123,7 @@ MeasureDone:
 .type StatEffect_Helper_BuildBreakdown, %function
 StatEffect_Helper_BuildBreakdown:
     push {r4-r7,lr}
-    sub sp,#64
+    sub sp,#68
     lsl r4,r0,#0
     str r4,[sp,#60]
     mov r0,#0
@@ -271,6 +271,15 @@ AddOtherSources:
     lsl r1,r4,#0
     bl StatEffect_Helper_GetTerrainBonus
     str r0,[sp,#52]
+    mov r0,#0
+    cmp r4,#3
+    bne WeightReady
+    lsl r0,r7,#0
+    bl StatEffect_Helper_GetWeightPenalty
+WeightReady:
+    str r0,[sp,#64]
+    ldr r1,[sp,#52]
+    orr r0,r1
     ldr r1,[sp,#48]
     orr r0,r1
     ldr r1,[sp,#44]
@@ -327,7 +336,7 @@ AddOtherSources:
 NoEffects:
     mov r0,#0
 Done:
-    add sp,#64
+    add sp,#68
     pop {r4-r7,pc}
 
 .align 2
@@ -420,10 +429,18 @@ NegativeSelf:
 NegativeHalf:
     ldr r0,[r5,#8]
     cmp r0,#0
-    beq NegativeTerrain
+    beq NegativeWeight
     lsl r0,r4,#0
     ldr r1,=LabelHalf
     mov r3,#4
+    bl StatEffect_Helper_TryRowEntry
+NegativeWeight:
+    ldr r2,[r5,#64]
+    cmp r2,#0
+    beq NegativeTerrain
+    lsl r0,r4,#0
+    ldr r1,=LabelWeight
+    mov r3,#0
     bl StatEffect_Helper_TryRowEntry
 NegativeTerrain:
     ldr r2,[r5,#52]
@@ -675,6 +692,65 @@ RowDoesNotFit:
 
 .align 2
 .ltorg
+
+.global StatEffect_Helper_GetWeightPenalty
+.type StatEffect_Helper_GetWeightPenalty, %function
+StatEffect_Helper_GetWeightPenalty:
+    push {r4-r6,lr}
+    lsl r4,r0,#0
+    ldr r0,=0x0802AB74
+    ldr r1,=WeightBattleSig
+    mov r2,#14
+    bl StatEffect_Helper_MatchRomWords
+    cmp r0,#0
+    beq WeightNone
+    ldr r0,=0x0802A5CC
+    ldr r1,=WeightConSig
+    mov r2,#5
+    bl StatEffect_Helper_MatchRomWords
+    cmp r0,#0
+    beq WeightNone
+    ldr r0,=0x08019284
+    ldr r1,[r0]
+    ldr r2,=0x47184B00
+    cmp r1,r2
+    bne WeightNone
+    ldr r0,[r0,#4]
+    mov r1,#1
+    tst r0,r1
+    beq WeightNone
+    bic r0,r1
+    mov r1,#4
+    bl StatEffect_Helper_CheckRomSpan
+    cmp r0,#0
+    beq WeightNone
+    lsl r0,r4,#0
+    call_abs 0x08016B29
+    cmp r0,#0
+    beq WeightNone
+    call_abs 0x0801760D
+    lsl r5,r0,#0
+    lsl r0,r4,#0
+    call_abs 0x08019285
+    lsl r0,r0,#24
+    asr r0,r0,#24
+    sub r0,r0,r5
+    cmp r0,#0
+    blt WeightReturn
+WeightNone:
+    mov r0,#0
+WeightReturn:
+    pop {r4-r6,pc}
+
+.align 2
+.ltorg
+
+.align 2
+WeightBattleSig:
+.word 0x1C04B510,0x8800304A,0xFD46F7EC,0x201A1C01,0x1A095620,0xDA002900,0x20162100
+.word 0x1A405620,0x315E1C21,0x04008008,0xDA012800,0x80082000,0xBC01BC10,0x00004700
+WeightConSig:
+.word 0x1C307628,0xFE58F7EE,0xE0016872,0x18407EB0,0x1C3076A8
 
 .global StatEffect_Helper_GetTonicBonus
 .type StatEffect_Helper_GetTonicBonus, %function
@@ -1006,7 +1082,6 @@ StatEffect_Helper_CheckRomSpan:
 SpanInvalid:
     mov r0,#0
     bx lr
-
 .align 2
 .ltorg
 
@@ -1159,8 +1234,8 @@ ItemBonusReturn:
 StatEffect_Helper_AppendItem:
     mov r2,#0
     b AppendItemCommon
-.align 2
 
+.align 2
 .ltorg
 
 .global StatEffect_Helper_AppendTimedWeapon
@@ -1536,6 +1611,7 @@ RallyFlags: .byte 3,1,5,16,3,2,3,4,3,32,3,8,3,16,3,64
 SourceStatOrder: .byte 0,6,1,2,5,3,4,255,255
 TonicMasks: .byte 1,2,4,8,16,32,64,0,128
 LabelTonic: .asciz "Tonic: "
+LabelWeight: .asciz "Weight: "
 LabelTerrain: .asciz "Terrain: "
 LabelItem: .asciz "Item"
 LabelWeapon: .asciz "Weapon"
