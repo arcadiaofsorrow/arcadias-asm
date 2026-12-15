@@ -7,7 +7,6 @@
 #ifndef STAT_EFFECT_RTEXT_V016
 #define STAT_EFFECT_RTEXT_V016
 
-
 // since skillsys doesn't store the source debuffs come from, i had to utilize free RAM space to do so
 // this might not have compatiblity with other patches that don't come bundled with FEBuilder skillsys so i included an option to disable it
 // i figure most people will want this and won't have conflicts so it is on by default
