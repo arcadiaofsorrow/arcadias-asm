@@ -1,0 +1,13 @@
+// -reaver warning display
+// original HP bars with warnings cache by circleseverywhere and tequila
+// by arcadiaofsorrow
+
+#define ReaverJumpToHack(offset) "SHORT 0x4E00 0x4730; POIN (offset|1)"
+
+PUSH
+ORG 0x276C0
+ReaverJumpToHack(ReaverMapHook)
+POP
+
+ALIGN 4
+#include "ReaverWarning.lyn.event"
