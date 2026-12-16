@@ -1,0 +1,30 @@
+// restore text scroll chirps in CG dialogue when text speed set to fast
+// by arcadiaofsorrw
+
+#ifndef CG_TEXT_SCROLL_SOUND_FIX
+#define CG_TEXT_SCROLL_SOUND_FIX
+
+PUSH
+
+ORG 0x8FE38
+SHORT 0xF7A0 0xFF2C
+SHORT 0x2801)
+SHORT 0xD103
+SHORT 0xF770 0xFF72
+SHORT 0x07C0
+SHORT 0xD50A
+SHORT 0xF7FE 0xFDF8
+SHORT 0x06C0
+SHORT 0xD406
+SHORT 0x480B
+SHORT 0x7800
+SHORT 0x0780
+SHORT 0xD402
+SHORT 0x206E
+SHORT 0xF040 0xF9CF
+
+// old literal referenced by the replaced code. points directly to same byte to allow new logic in original space
+ORG 0x8FE80
+WORD 0x0202BD31
+POP
+#endif
