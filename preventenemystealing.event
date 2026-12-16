@@ -1,0 +1,21 @@
+// prevents enemy thieves stealing from player units
+// makes it so enemy thieves and rogues cannot steal from player units but still retain the theif/steal bitflag so their AI can pilfer chests and villages normally
+// does not effect player units stealing at all
+// by arcadiaofsorrow
+
+#ifndef NO_AI_PLAYER_ITEM_THEFT_FE8U
+#define NO_AI_PLAYER_ITEM_THEFT_FE8U
+
+PUSH
+
+ORG 0x3DBBA
+SHORT 0x2840
+SHORT 0xD34B
+
+ORG 0x3EE98
+SHORT 0x2801
+SHORT 0xD005
+
+POP
+
+#endif
