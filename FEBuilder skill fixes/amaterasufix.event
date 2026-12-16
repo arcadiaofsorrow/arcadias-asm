@@ -1,0 +1,7 @@
+// amaterasu fix for FEBuilder skillsys ver 20220703
+// by aracdiaofsorrow
+
+PUSH
+ORG 0xB6AFBA
+SHORT 0x3514 // add r5, #20 (was add r4, #20)
+POP
