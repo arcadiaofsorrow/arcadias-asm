@@ -4,8 +4,8 @@
 // both my terrain bonuses display and tonic system patches are supported for this one and if they are in use in your project they will be detected automatically
 // by arcadiaofsorrow
 
-#ifndef STAT_EFFECT_RTEXT_V019
-#define STAT_EFFECT_RTEXT_V019
+#ifndef STAT_EFFECT_RTEXT_V021
+#define STAT_EFFECT_RTEXT_V021
 
 // since skillsys doesn't store the source debuffs come from, i had to utilize free RAM space to do so
 // this might not have compatiblity with other patches that don't come bundled with FEBuilder skillsys so i included an option to disable it
@@ -23,7 +23,9 @@
 // most people won't so i left it on by default
 #define DS_EMS_PRESENT 1
 #define DS_EMS_ENABLE 1
+
 // reserve 0x668 bytes from this offset within each suspend block. the active EMS chunk table is checked for overlap at runtime
+// you can change this if you have a reason to but if not don't touch it
 #define DS_EMS_SUSPEND_OFFSET 0x2810
 
 // defines what value shows for each rally type
@@ -51,7 +53,7 @@
 #define SE_NODE_MOV 0x08A00C88
 #define SE_NODE_HP 0x08A00BA8
 
-// actual legacy debuff table and original routine entry offsets
+// actual legacy debuff table and original routine entry offsets.
 #define DS_DEBUFF_BASE 0x0203F100
 #define DS_TABLE_SIZE 0x440
 #define DS_WEAPON_OLD_HOOK 0xB3DA30
@@ -78,6 +80,10 @@
 #define DS_EMS_DEBUFF_OFFSET 0x237E
 
 // installation stuff
+#ifndef jumpToHack
+#define jumpToHack(offset) "BYTE 0x00 0x4B 0x18 0x47; POIN (offset|0x1)"
+#endif
+
 #if DS_ENABLE
 ALIGN 4
 #include "DebuffSources.lyn.event"
@@ -130,17 +136,13 @@ WORD DS_EMS_BLOCK_SIZE_LITERAL
 PUSH
 
 ORG DS_WEAPON_OLD_HOOK
-SHORT 0x4B00 0x4718
-WORD (DS_WeaponOldHook | 0x08000001)
+jumpToHack(DS_WeaponOldHook)
 ORG DS_WEAPON_NEW_HOOK
-SHORT 0x4B00 0x4718
-WORD (DS_WeaponNewHook | 0x08000001)
+jumpToHack(DS_WeaponNewHook)
 ORG DS_SEAL_HOOK
-SHORT 0x4B00 0x4718
-WORD (DS_SealHook | 0x08000001)
+jumpToHack(DS_SealHook)
 ORG DS_CLEAR_HOOK
-SHORT 0x4B00 0x4718
-WORD (DS_ClearAllHook | 0x08000001)
+jumpToHack(DS_ClearAllHook)
 ORG DS_INIT_GETTER_LITERAL
 WORD (DS_EntryClearHook | 0x08000001)
 ORG DS_RELOAD_GETTER_LITERAL
@@ -149,6 +151,7 @@ ORG DS_DECAY_GETTER_LITERAL
 WORD (DS_EntryDecayHook | 0x08000001)
 
 POP
+
 
 PUSH
 
@@ -159,14 +162,13 @@ WORD (DS_GetEntryHook | 0x08000001)
 POP
 
 #if DS_EMS_PRESENT
+
 PUSH
 
 ORG DS_EMS_SAVE_HOOK
-SHORT 0x4B00 0x4718
-WORD (DS_SaveLegacyDebuffs | 0x08000001)
+jumpToHack(DS_SaveLegacyDebuffs)
 ORG DS_EMS_LOAD_HOOK
-SHORT 0x4B00 0x4718
-WORD (DS_LoadLegacyDebuffs | 0x08000001)
+jumpToHack(DS_LoadLegacyDebuffs)
 
 POP
 #endif
@@ -203,13 +205,10 @@ WORD 0
 
 ALIGN 4
 PUSH
-
 ORG 0x88F24
-SHORT 0x4B00 0x4718
-POIN StatEffect_SizeHook
+jumpToHack(StatEffect_SizeHook)
 ORG 0x8A080
-SHORT 0x4B00 0x4718
-POIN StatEffect_DrawHook
+jumpToHack(StatEffect_DrawHook)
 SHORT 0x46C0 0x46C0
 
 POP
