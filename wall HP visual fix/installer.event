@@ -1,0 +1,19 @@
+// breakable wall HP bar fix
+// original trap rework by sme
+// by arcadiaofsorrow
+
+#ifndef HACK_INSTALLATION
+#define jumpToHack(offset) "BYTE 0x00 0x4B 0x18 0x47; POIN (offset|0x1)"
+#endif
+
+PUSH
+ORG 0x2C904
+jumpToHack(WallHP120Hook)
+
+#ifndef WALLHP120_KEEP_VANILLA_NUMBERS
+ORG 0x7BD68
+SHORT 0x2B78
+#endif
+POP
+
+#include "WallHP120.lyn.event"
