@@ -1,0 +1,3 @@
+this patch makes it so -reaver weapons recieve the orange and black ! through HP bars with warnings cache patch that comes bundled with FEBuilder skill system. the ! only shows if the unit being controlled has a usable weapon currently in their inventory that is affected by the type of -reaver.
+
+<img width="500" height="334" alt="{33D9B477-52AE-4083-87AF-5C128B6BFA6E}" src="https://github.com/user-attachments/assets/43e9ccb3-dc02-44c3-beab-7136103a5660" /> <img width="500" height="335" alt="{F6CB62FD-1BA3-4B7E-AE66-5A4C17DF01ED}" src="https://github.com/user-attachments/assets/7acbbbbe-7295-4c59-b343-6b2a75675993" />
