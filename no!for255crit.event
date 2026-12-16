@@ -1,20 +1,28 @@
 // simple inline patch that modifies hp bars with warnings cache to not apply ! bubble to weapons with 255 crit (weapons unable to crit)
+// this version allows the "cutoff that ! shows up" patch to still be editable in the patches menu
 // by arcadiaofsorrow
+
+#define HPBarsCritCompareOffset 0xB311E2
 
 PUSH
 
-ORG 0x08B311B6
-SHORT 0xD11C
+ORG (HPBarsCritCompareOffset - 0x2C)
+SHORT 0xD11A
+ORG (HPBarsCritCompareOffset - 0x18)
+SHORT 0xD00C
+ORG (HPBarsCritCompareOffset - 0x0A)
+SHORT 0xD109
 
-ORG 0x08B311CA
-SHORT 0xD00E
-
-ORG 0x08B311D8
-SHORT 0xD10B
-
-ORG 0x08B311E4
-SHORT 0xDD01 0x28FF 0xD105 0x3502
-SHORT 0x2D26 0xDDE4 0xE002 0x2701
-SHORT 0xE000 0x2702
+ORG (HPBarsCritCompareOffset + 0x02)
+SHORT 0xDC05
+SHORT 0x3502
+SHORT 0x2D26
+SHORT 0xDDE6
+SHORT 0xE004
+SHORT 0x2701
+SHORT 0xE002
+SHORT 0x28FF 
+SHORT 0xD0F7
+SHORT 0x2702
 
 POP
