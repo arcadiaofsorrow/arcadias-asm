@@ -1,4 +1,4 @@
-// restore text scroll chirps in CG dialogue when text speed set to fast
+// simple inline patch that restores text scroll chirps in CG dialogue boxes when the text speed is set to fast
 // by arcadiaofsorrw
 
 #ifndef CG_TEXT_SCROLL_SOUND_FIX
