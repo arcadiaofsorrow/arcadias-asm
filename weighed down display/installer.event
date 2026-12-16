@@ -1,0 +1,13 @@
+// weighed down display
+// by arcadiaofsorrow
+
+#ifndef HACK_INSTALLATION
+#define jumpToHack(offset) "BYTE 0x00 0x4B 0x18 0x47; POIN (offset|0x1)"
+#endif
+
+PUSH
+ORG 0x870D0
+jumpToHack(SpeedWeightDisplay)
+POP
+
+#include "SpeedWeightDisplay.lyn.event"
