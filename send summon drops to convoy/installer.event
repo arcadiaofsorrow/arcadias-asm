@@ -1,0 +1,48 @@
+// send drops to convoy on summon kill
+// this patch makes it so if a summon kills an enemy who drops an item, the item will be sent to the convoy automatically to prevent locking players out of the item since summons can't be traded with
+// by arcadiaofsorrow
+
+#ifndef SUMMON_DROPS_TO_CONVOY_FE8U
+#define SUMMON_DROPS_TO_CONVOY_FE8U
+
+ALIGN 4
+#include "SummonDropsToConvoy.lyn.event"
+
+// not necessary unless you've done extensive customization on summoning routines. if you don't have a reason to use this don't touch it
+// if you do it goes summoner ID, summon ID
+// the placeholders below are for ewan, knoll and creature campaign lyon
+#ifdef SDTC_USE_CUSTOM_TABLE
+ALIGN 4
+SDTC_CustomTable:
+BYTE 0x18 0x3F
+BYTE 0x1F 0x3E
+BYTE 0x23 0x3B
+SDTC_CustomTableEnd:
+ALIGN 4
+#endif
+
+PUSH
+
+#ifdef SDTC_USE_CUSTOM_TABLE
+ORG SDTC_Config
+POIN SDTC_CustomTable
+WORD ((SDTC_CustomTableEnd-SDTC_CustomTable)/2)
+#else
+#ifdef SDTC_SUMMON_TABLE
+#ifndef SDTC_SUMMON_COUNT
+ERROR "Specify SDTC_SUMMON_COUNT with SDTC_SUMMON_TABLE."
+#endif
+ORG SDTC_Config
+POIN SDTC_SUMMON_TABLE
+WORD SDTC_SUMMON_COUNT
+#endif
+#endif
+
+ORG 0x32950
+SHORT 0x4B00 0x4718
+POIN (SDTC_DropHook|1)
+SHORT 0x46C0
+
+POP
+
+#endif
