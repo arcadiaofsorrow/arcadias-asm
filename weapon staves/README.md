@@ -21,7 +21,7 @@ the options for the editor are as follows:
 
 staff effect: the staff will function as whatever you select here ie 01 will act as a heal staff, 07 a restore staff, 09 a berserk staff etc etc. if you have my fates staves patch, or any other special staves configured in FEBuilder setting this option to the corresponding IER table entry number and the weapon stave will act as that. 
 
-base healing: if you're having your weapon act as healing staff you can set a base amount of healing it will do here, anything above that will be determined by the unit's magic stat. leave this at 00 will only use the unit's magic stat for heal amount.
+base healing: if you're having your weapon act as healing staff you can set a base amount of healing it will do here, anything above that will be determined by the unit's magic stat. leaving this at 00 will only use the unit's magic stat for heal amount.
 
 status duration: if you're having your weapon act as a status staff you can decide how long the duration of the status will be. default is 5 like vanilla but you can set it to last up to 15 turns. 
 
