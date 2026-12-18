@@ -1,7 +1,7 @@
 NAME=Weapon Staves (Editor)
 TYPE=STRUCT
 TAG=#ENGINE
-INFO=sllows creation of weapons that act as staves while maintaining all the properties of a weapon. choose item, staff effect, base healing amount (any excess is calculated off the unit's mag stat,) minimum range, maximum range and what weapon/staff animation will be used at long range. if the weapon is acting as a status stave also choose status turn duration. weapon staves used within their normal weapon attack range (with a maximum of 3 tiles radius) user their normal attack animation when available. out of normal weapon range or at a range 4 tiles or more, on map animations will be forced.
+INFO=allows creation of weapons that act as staves while maintaining all the properties of a weapon. choose item, staff effect, base healing amount (any excess is calculated off the unit's mag stat,) minimum range, maximum range and what weapon/staff animation will be used at long range. if the weapon is acting as a status stave also choose status turn duration. weapon staves used within their normal weapon attack range (with a maximum of 3 tiles radius) user their normal attack animation when available. out of normal weapon range or at a range 4 tiles or more, on map animations will be forced.
 IF:0x1766C=0x00 0x4B 0x18 0x47
 IF:$P32 0x17670=0x7C 0xB5 0x00 0x26 0x02 0xE0 0xC0 0x46
 IF:$P32 0x17740=0x74 0xB5 0x04 0x00 0x00 0xF0 0x73 0xF8 0x05 0x00 0xAE 0x7F 0x20 0x00 0x29 0x00 0x00 0xF0 0x71 0xF8 0x00 0x28 0x06 0xD0 0x40 0x78 0x01 0x28 0x03 0xD3 0x50 0x28 0x02 0xD9 0x37 0x28 0x00 0xD0 0x30 0x00 0x74 0xBD 0xC0 0x46
