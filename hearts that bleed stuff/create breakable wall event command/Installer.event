@@ -1,0 +1,24 @@
+// create breakable wall event command
+// by arcadiaofsorrw
+
+#ifndef _FE8_
+ERROR "Create Breakable Wall requires FE8U."
+#endif
+#ifdef _FE8J_
+ERROR "Create Breakable Wall does not support FE8J."
+#endif
+
+#ifndef HACK_INSTALLATION
+#ifndef jumpToHack
+#define jumpToHack(offset) "BYTE 0x00 0x4B 0x18 0x47; POIN (offset|1)"
+#endif
+#endif
+
+ALIGN 4
+PUSH
+ORG CURRENTOFFSET+1
+CreateBreakableWall:
+POP
+jumpToHack(CBW_CreateBreakableWallImpl)
+
+#include "CreateBreakableWall.lyn.event"
