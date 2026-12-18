@@ -1,0 +1,13 @@
+NAME=Add Event: Inventory Item Commands
+NAME.en=Add Event: Inventory Item Commands
+TYPE=EA
+TAG=#EVENT
+EA=Installer.event
+ALLOC_SIZE_HINT=0xB0
+PATCHED_IF:$FGREP4 InventoryItemCommands.sig=0xF0 0xB5
+INFO=adds event editor commands to decrement durability of or remove an item from a unit's inventory regardless of inventory slot. all matching items in the character's inventory are affected. decrement removes items when their uses run out.
+INFO.en=adds event editor commands to decrement durability of or remove an item from a unit's inventory regardless of inventory slot. all matching items in the character's inventory are affected. decrement removes items when their uses run out.
+EVENTSCRIPT:1=40050100XX00000040050200YY00000040050300ZZ000000400D0000{$L1:InventoryItemCommands.sig}	Decrement durability regardless of inventory slot [XX:UNIT:Character ID] [YY:ITEM:Item ID] [ZZ:DECIMAL:Amount of durability to decrement]	{UNIT}
+EVENTSCRIPT:2=40050100XX00000040050200YY0000004005030000010000400D0000{$L1:InventoryItemCommands.sig}	Remove item regardless of inventory slot [XX:UNIT:Character ID] [YY:ITEM:Item ID]	{UNIT}
+EVENTSCRIPT:1.en=40050100XX00000040050200YY00000040050300ZZ000000400D0000{$L1:InventoryItemCommands.sig}	Decrement durability regardless of inventory slot [XX:UNIT:Character ID] [YY:ITEM:Item ID] [ZZ:DECIMAL:Amount of durability to decrement]	{UNIT}
+EVENTSCRIPT:2.en=40050100XX00000040050200YY0000004005030000010000400D0000{$L1:InventoryItemCommands.sig}	Remove item regardless of inventory slot [XX:UNIT:Character ID] [YY:ITEM:Item ID]	{UNIT}
