@@ -1,0 +1,12 @@
+// decrement durability or remove item in a units inventory regardless of inventory slot
+// by arcadiaofsorrow
+
+#ifndef _FE8_
+ERROR "Inventory Item requires FE8U."
+#endif
+#ifdef _FE8J_
+ERROR "Inventory Item does not support FE8J."
+#endif
+
+ALIGN 4
+#include "InventoryItemCommands.lyn.event"
