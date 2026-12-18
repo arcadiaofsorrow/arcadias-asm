@@ -1,0 +1,8 @@
+0=Default (Strength/Magic)
+1=Strength
+2=Magic
+3=Skill
+4=Speed
+5=Luck
+6=Defense
+7=Resistance
