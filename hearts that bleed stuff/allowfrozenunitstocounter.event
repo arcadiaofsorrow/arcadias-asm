@@ -1,0 +1,9 @@
+// allow counterattack when unit is frozen during battle fix
+// literally a one byte change so that if a unit is frozen during combat they can still counter attack afterwards
+// by arcadiaofsorrow
+// original bytes: 09 28 15 D0 (CMP r0, #9; BEQ).
+
+PUSH
+ORG 0xB3EB36
+BYTE 0xFF
+POP
