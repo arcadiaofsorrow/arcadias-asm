@@ -1,0 +1,38 @@
+// prevent rescue of frozen units
+// patch i made for a specific boss fight in my hack that makes it so if a unit has status ID 0x9 (freeze) they cannot be rescued
+// by arcadiaofsororw
+
+#ifndef FreezeRescueStatusID
+#define FreezeRescueStatusID 0x09
+#endif
+
+ALIGN 4
+FreezeRescueBlock:
+SHORT 0x1C0A
+SHORT 0x3230
+SHORT 0x7812
+SHORT 0x0712
+SHORT 0x0F12
+SHORT (0x2A00 + FreezeRescueStatusID)D
+SHORT 0xD101
+SHORT 0x2000
+SHORT 0x4770
+
+// allow rescue displaced instructions
+SHORT 0xB510
+SHORT 0x1C0C
+SHORT 0x4B02
+SHORT 0x469E
+SHORT 0xF800
+SHORT 0x4B01
+SHORT 0x4718
+WORD 0x080189B9
+WORD 0x08018325
+
+PUSH
+
+ORG 0x1831C
+SHORT 0x4B00 0x4718
+POIN (FreezeRescueBlock + 1)
+
+POP
