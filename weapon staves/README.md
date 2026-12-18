@@ -14,6 +14,8 @@ unlike many of my other patches, this one comes with an editor menu that can be 
 <img width="681" height="631" alt="{BDF7F298-5FA7-46AD-9237-5F5F2524D4FF}" src="https://github.com/user-attachments/assets/70254baf-4f3a-4941-b9bd-2f30960f9ccf" />
 
 3. pretty simple from here, but click data expansion and define the weapons you want to act as staves along with their specific configurable settings and then click write to apply the changes to your project's ROM! and voila you're done, now that weapon will act as a stave!
+<img width="500" height="259" alt="{DC0033B1-D0B2-4056-BD90-54B5D3BC1728}" src="https://github.com/user-attachments/assets/970ca7ef-8e52-4527-8ca5-7629724cffb7" /> 
+<img width="500" height="355" alt="{DED7708D-8C6B-4085-B48E-54802F36F113}" src="https://github.com/user-attachments/assets/aaf9afa6-9c8b-4dc4-8854-baeffbf746bd" />
 
 the options for the editor are as follows:
 
