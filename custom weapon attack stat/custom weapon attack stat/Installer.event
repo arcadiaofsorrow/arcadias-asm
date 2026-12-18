@@ -1,0 +1,19 @@
+// allows defined weapons to use any stat for attack, not just strength or magic
+// eg. a lance that uses luck for attack or a sword that uses speed
+// setting a weapon to magic in the editor does not automatically hit on res, that still needs to be checked in the item editor menu
+// by acradia of sorrow
+
+#ifndef _FE8_
+ERROR "Custom Weapon Attack Stat requires FE8U."
+#endif
+#ifdef _FE8J_
+ERROR "Custom Weapon Attack Stat does not support FE8J."
+#endif
+
+ALIGN 4
+#include "CustomWeaponAttackStat.lyn.event"
+
+PUSH
+ORG 0x2AB54
+POIN (CWA_AttackStat|1)
+POP

@@ -1,0 +1,13 @@
+NAME=Custom Weapon Attack Stat (Editor)
+TYPE=STRUCT
+TAG=#ENGINE
+INFO=use data expansion to expand weapon list. choose the weapon and then choose the stat that will be used for attack and press write to commit the changes to the ROM. opponent's defense stat is used unless attack resistance bitflag is checked in the main item editor menu. setting a weapon to magic in this editor does not make it automatically hit on res, that still needs to be checked in the item editor menu. 
+IF:0x2AB4C=0x01 0x4B 0xA6 0xF0 0xBD 0xFE 0x01 0xE0
+IF:$P32 0x2AB54=0x5A 0x20 0x25 0x52 0x48 0x20 0x20 0x5C 0x00 0x28 0x15 0xD0
+POINTER=$GREP4END 0x43 0x57 0x41 0x32 0x53 0x54 0x41 0x54
+DATASIZE=2
+DATACOUNT=$GREP2 0x00 0xFF
+MAX_EXPLANDS_SIZE=255
+LISTNAME=$B0:ITEM
+B0:ITEM=Item
+B1:$COMBO AttackStat.combo.txt=Attack stat
