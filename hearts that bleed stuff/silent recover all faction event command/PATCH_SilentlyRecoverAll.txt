@@ -1,0 +1,15 @@
+NAME=Add Event: Silent Recover All Faction
+NAME.en=Add Event: Silent Recover All [Faction]
+
+INFO=silently remove every status effect and its duration from all loaded units of the selected faction. HP is unchanged. 00 = player (blue), 01 = enemy (red), 02 = NPC (green). gor vanilla petrification, also remove its action-lock flags.
+INFO.en=dilently remove every status effect and its duration from all loaded units of the selected faction. HP is unchanged. 00 = player (blue), 01 = enemy (red), 02 = NPC (green). for vanilla petrification, also remove its action-lock flags.
+
+TYPE=EA
+TAG=#EVENT
+EA=Installer.event
+
+// for finding installed ASMC, not for insertion.
+PATCHED_IF:$FGREP4 SilentlyRecoverAll.sig=0x70 0xB5 0x80 0x6B
+
+EVENTSCRIPT:1=400DXX00{$L1:SilentlyRecoverAll.sig}	Silently Recover All [XX:WMAPAFFILIATION:Faction]	{UNITPERSOLNAL}
+EVENTSCRIPT:1.en=400DXX00{$L1:SilentlyRecoverAll.sig}	Silently Recover All [XX:WMAPAFFILIATION:Faction]	{UNITPERSOLNAL}
