@@ -1,0 +1,17 @@
+// silent recover all faction of bad status
+//by arcadiaofsorrow
+
+#ifndef SILENTLY_RECOVER_ALL_INSTALLED
+#define SILENTLY_RECOVER_ALL_INSTALLED
+
+#ifndef _FE8_
+ERROR "Silently Recover All requires FE8U."
+#endif
+#ifdef _FE8J_
+ERROR "Silently Recover All does not support FE8J."
+#endif
+
+ALIGN 4
+#include "SilentlyRecoverAll.lyn.event"
+
+#endif
