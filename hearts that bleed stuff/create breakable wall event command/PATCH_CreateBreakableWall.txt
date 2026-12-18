@@ -1,0 +1,15 @@
+NAME=Add Event: Build breakable wall
+NAME.en=Add Event: Build breakable wall
+TYPE=EA
+TAG=#EVENT
+EA=Installer.event
+ALLOC_SIZE_HINT=0x1A0
+
+// Find installed code at any aligned free-space address.
+PATCHED_IF:$FGREP4 CreateBreakableWall.sig=0xF0 0xB5
+
+INFO=adds the Build breakable wall event command. choose the map coordinates and HP (1-127) directly in the event editor. the tile must already be breakable terrain. automatically detects supported trap tework terrain lists. stores result code in slot C.
+INFO.en=adds the Build breakable wall event command. choose the map coordinates and HP (1-127) directly in the event editor. the tile must already be breakable terrain. automatically detects supported trap tework terrain lists. stores result code in slot C.
+
+EVENTSCRIPT:1=40050100XX00000040050200YY00000040050300ZZ000000400D0000{$L1:CreateBreakableWall.sig}	Build breakable wall [XX:MAPX:X] [YY:MAPY:Y] [ZZ:DECIMAL:HP (1-127)]	@STOREC	{MAP}
+EVENTSCRIPT:1.en=40050100XX00000040050200YY00000040050300ZZ000000400D0000{$L1:CreateBreakableWall.sig}	Build breakable wall [XX:MAPX:X] [YY:MAPY:Y] [ZZ:DECIMAL:HP (1-127)]	@STOREC	{MAP}
