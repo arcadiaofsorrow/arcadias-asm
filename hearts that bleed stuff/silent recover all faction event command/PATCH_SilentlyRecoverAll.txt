@@ -2,7 +2,7 @@ NAME=Add Event: Silent Recover All Faction
 NAME.en=Add Event: Silent Recover All [Faction]
 
 INFO=silently remove every status effect and its duration from all loaded units of the selected faction. HP is unchanged. 00 = player (blue), 01 = enemy (red), 02 = NPC (green). gor vanilla petrification, also remove its action-lock flags.
-INFO.en=dilently remove every status effect and its duration from all loaded units of the selected faction. HP is unchanged. 00 = player (blue), 01 = enemy (red), 02 = NPC (green). for vanilla petrification, also remove its action-lock flags.
+INFO.en=silently remove every status effect and its duration from all loaded units of the selected faction. HP is unchanged. 00 = player (blue), 01 = enemy (red), 02 = NPC (green). for vanilla petrification, also remove its action-lock flags.
 
 TYPE=EA
 TAG=#EVENT
