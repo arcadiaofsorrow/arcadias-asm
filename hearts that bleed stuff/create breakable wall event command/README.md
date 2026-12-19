@@ -2,6 +2,8 @@ made this for a dragonvein effect in my hack and wanted to practice making patch
 
 to be clear all this patch does is create a breakable wall trap data at the coordinates, the associated tile changes must still be set in the map editor and executed through the same event.
 
+## configuration and installation
+
 since this patch directly adds a command to FEBuilder's event editor it's configured to be installed through FEBuilder's patches menu and not with an installer.event like many of my other patches.
 
 1. in the folder you installed FEBuilder to on your PC there should be a folder called config, the inside of it should look like this. click on the folder title patch2 and then within that folder click on the folder titled FE8U. this is the folder that stores all your FEBuilder patches, even if you don't have them installed on your project's ROM. copy this path from your file explorer. should look something like C:\FOLDER YOU INSTALLED FEBUILDER TO\config\patch2\FE8U.
