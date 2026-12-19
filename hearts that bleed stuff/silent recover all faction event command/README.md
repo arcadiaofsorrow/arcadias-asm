@@ -8,7 +8,7 @@ since this patch directly adds a command to FEBuilder's event editor it's config
 <img width="634" height="264" alt="748371979-e9c1f81a-2122-40e3-8362-76e201fd24cc" src="https://github.com/user-attachments/assets/1e96f6c5-e77d-4649-a744-30f7ea96187d" />
 <img width="626" height="236" alt="748374184-b4d17062-e413-4529-a2aa-b0cd29da7b84" src="https://github.com/user-attachments/assets/9bd56030-bf74-46bf-b7a9-74062b4aa2b4" />
 
-2. unzip the folder you downloaded off the GitHub into its own folder in ...config\patch2\FE8U path on your PC, then start up FEBuilder and go into the patches menu. when you search "Weapon Staves" in the patches menu our patch should up now! install the patch and then go to the editor menu.
+2. unzip the folder you downloaded off the GitHub into its own folder in ...config\patch2\FE8U path on your PC, then start up FEBuilder and go into the patches menu. when you search "silently recover all faction" in the patches menu our patch should up now! install the patch and then go to the editor menu.
 <img width="717" height="634" alt="{0160CD44-548D-4A9A-840B-6C706C742FD8}" src="https://github.com/user-attachments/assets/b2d75006-c3ca-4748-b9ff-662fa89f2bff" />
 
 3. now when you search "silently recover all faction in the event editor command menu it will come up!
