@@ -1,0 +1,15 @@
+NAME=Add Event: Make All Faction Bad Status [Faction] [Status ID] [Duration]
+NAME.en=Add Event: Make All Faction Bad Status [Faction] [Status ID] [Duration]
+TYPE=EA
+TAG=#EVENT
+EA=Installer.event
+ALLOC_SIZE_HINT=0x98
+
+INFO=silently apply a status to living deployed units in one faction. faction: 0 player, 1 enemy, 2 NPC. status IDs: 0 clear, 1 poison, 2 sleep, 3 silence, 4 berserk, 5 attack, 6 defense, 7 crit, 8 avoid, 9 freeze (if installed), 11 stone. other IDs require compatible status definitions. duration: 1-15; use 1-5 for vanilla compatibility. clear ignores duration. uses memory slot 1.
+INFO.en=silently apply a status to living deployed units in one faction. faction: 0 player, 1 enemy, 2 NPC. status IDs: 0 clear, 1 poison, 2 sleep, 3 silence, 4 berserk, 5 attack, 6 defense, 7 crit, 8 avoid, 9 freeze (if installed), 11 stone. other IDs require compatible status definitions. duration: 1-15; use 1-5 for vanilla compatibility. clear ignores duration. uses memory slot 1.
+
+// search signature is only for locating installed ASM
+PATCHED_IF:$FGREP4 ApplyStatusToAll.sig=0xF0 0xB5 0x80 0x6B
+
+EVENTSCRIPT:1=40050100ZZ000000400DXXYY{$L1:ApplyStatusToAll.sig}	Apply Status to All [XX:WMAPAFFILIATION:Faction] [YY:DECIMAL:Status ID (0-15)] [ZZ:DECIMAL:Duration (turns)]	{UNITPERSOLNAL}
+EVENTSCRIPT:1.en=40050100ZZ000000400DXXYY{$L1:ApplyStatusToAll.sig}	Apply Status to All [XX:WMAPAFFILIATION:Faction] [YY:DECIMAL:Status ID (0-15)] [ZZ:DECIMAL:Duration (turns)]	{UNITPERSOLNAL}
