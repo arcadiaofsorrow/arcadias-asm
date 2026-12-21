@@ -1,0 +1,20 @@
+// fixes the brief flash of the current map that appears when using the return to base camp from preps patch
+// original patch by 7743
+// by arcadiaofsorrow
+#ifndef _FE8_
+ERROR "Return to Base Camp Map Flash Fix requires FE8U."
+#endif
+#ifdef _FE8J_
+ERROR "FE8J is not supported."
+#endif
+
+#define RTBC_JumpToHack(target) "SHORT 0x4B00 0x4718; POIN (target|1)"
+
+ALIGN 4
+#include "ReturnBaseCampMapFlashFix.lyn.event"
+
+PUSH
+ORG 0x152CC
+RTBC_JumpToHack(RTBC_LCDHook)
+SHORT 0x46C0
+POP
