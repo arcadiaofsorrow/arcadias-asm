@@ -1,0 +1,17 @@
+// make all faction bad status event command
+// by arcadiaofsorrow
+
+#ifndef APPLY_STATUS_TO_ALL_INSTALLED
+#define APPLY_STATUS_TO_ALL_INSTALLED
+
+#ifndef _FE8_
+ERROR "Apply Status to All requires FE8U."
+#endif
+#ifdef _FE8J_
+ERROR "Apply Status to All does not support FE8J."
+#endif
+
+ALIGN 4
+#include "ApplyStatusToAll.lyn.event"
+
+#endif
