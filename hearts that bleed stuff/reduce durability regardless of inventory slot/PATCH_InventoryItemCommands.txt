@@ -1,0 +1,11 @@
+NAME=Add Event: Reduce durability regardless of inventory slot
+NAME.en=Add Event: Reduce durability regardless of inventory slot
+TYPE=EA
+TAG=#EVENT
+EA=Installer.event
+ALLOC_SIZE_HINT=0xB0
+PATCHED_IF:$FGREP4 InventoryItemCommands.sig=0xF0 0xB5
+INFO=adds the reduce durability regardless of inventory slot event command. select the character and item directly in the event editor. all matching items in the selected character inventory are affected. reducing durability removes items when their uses run out. no engine hooks are needed.
+INFO.en=adds the reduce durability regardless of inventory slot event command. select the character and item directly in the event editor. all matching items in the selected character inventory are affected. reducing durability removes items when their uses run out. no engine hooks are needed.
+EVENTSCRIPT:1=40050100XX00000040050200YY00000040050300ZZ000000400D0000{$L1:InventoryItemCommands.sig}	Reduce durability regardless of inventory slot [XX:UNIT:Character ID] [YY:ITEM:Item ID] [ZZ:DECIMAL:Amount of durability to reduce]	{UNIT}
+EVENTSCRIPT:1.en=40050100XX00000040050200YY00000040050300ZZ000000400D0000{$L1:InventoryItemCommands.sig}	Reduce durability regardless of inventory slot [XX:UNIT:Character ID] [YY:ITEM:Item ID] [ZZ:DECIMAL:Amount of durability to reduce]	{UNIT}
