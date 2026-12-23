@@ -1,0 +1,16 @@
+NAME=Class Battle Modifiers (Editor)
+TYPE=STRUCT
+TAG=#ENGINE
+INFO=use data expansion to add entries. choose a class and faction, then enter the hit, avoid, crit and dodge modifiers (-128 to +127).
+IF:$GREP4 0x43 0x42 0x52 0x31 0x54 0x41 0x42 0x21=0x43 0x42 0x52 0x31 0x54 0x41 0x42 0x21
+POINTER=$GREP4END 0x43 0x42 0x52 0x31 0x54 0x41 0x42 0x21
+DATASIZE=6
+DATACOUNT=$GREP2 0x00 0xFF
+MAX_EXPLANDS_SIZE=1020
+LISTNAME=$B0:CLASS
+B0:CLASS=Class
+B1:$COMBO Faction.combo.txt=Faction
+b2:DECIMAL=Hit modifier
+b3:DECIMAL=Avoid modifier
+b4:DECIMAL=Crit modifier
+b5:DECIMAL=Dodge modifier
