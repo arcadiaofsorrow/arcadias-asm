@@ -1,0 +1,19 @@
+// class battle modifiers
+// by arcadiaofsorrow
+
+#ifndef _FE8_
+ERROR "Class Battle Modifiers requires FE8U."
+#endif
+#ifdef _FE8J_
+ERROR "Class Battle Modifiers does not support FE8J."
+#endif
+
+ALIGN 4
+#include "ClassBattleRates.lyn.event"
+
+// the original skillsys hook already jumps via this literal
+// this patch only change that literal; the new wrapper calls the original dispatcher
+PUSH
+ORG 0x2A960
+POIN (CBR_PreBattle|1)
+POP
