@@ -1,4 +1,5 @@
 // weapons debuff even when dealing 0 damage
+// FEBuilder skillsys debuff table will only inflict debuffs if the unit deals damage. this adjusts that behavior so even when dealing no damage, if the attack hits it will still inflict the debuffs
 // by arcadiaofsorrw
 
 ALIGN 4
