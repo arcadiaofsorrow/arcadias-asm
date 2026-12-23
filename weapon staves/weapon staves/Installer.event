@@ -1,0 +1,85 @@
+// weapon staves
+// by arcadiaofsorrow
+
+#ifndef WEAPON_STAVES_FE8U_INSTALLED
+#define WEAPON_STAVES_FE8U_INSTALLED
+
+#ifndef _FE8_
+ERROR "Weapon Staves requires FE8U."
+#endif
+#ifdef _FE8J_
+ERROR "Weapon Staves does not support FE8J."
+#endif
+
+#ifndef HACK_INSTALLATION
+#ifndef jumpToHack
+#define jumpToHack(offset) "BYTE 0x00 0x4B 0x18 0x47; POIN (offset|1)"
+#endif
+#endif
+
+ALIGN 4
+#include "WeaponStaves.lyn.event"
+
+PUSH
+ORG 0x23A78
+jumpToHack(WSTAFF_StaffCommandTypeHook)
+
+ORG 0x23B90
+jumpToHack(WSTAFF_StaffItemSelect)
+
+ORG 0x23698
+jumpToHack(WSTAFF_ItemUseTypeHook)
+
+ORG 0x1773C
+jumpToHack(WSTAFF_GetItemUseEffect)
+
+ORG 0x28EA8
+jumpToHack(WSTAFF_GetItemEPV)
+
+ORG 0x16FB8
+jumpToHack(WSTAFF_GetItemHealAmount)
+
+ORG 0x1766C
+jumpToHack(WSTAFF_DualMinRange)
+
+ORG 0x17684
+jumpToHack(WSTAFF_DualMaxRange)
+
+ORG 0x28870
+jumpToHack(WSTAFF_DualUsability)
+
+ORG 0x28E60
+jumpToHack(WSTAFF_DualTargeting)
+
+ORG 0x23B3C
+jumpToHack(WSTAFF_DualCommandRange)
+
+ORG 0x23C14
+jumpToHack(WSTAFF_DualItemHover)
+
+ORG 0x1ACD8
+jumpToHack(WSTAFF_DualMovementRange)
+
+ORG 0x2F154
+jumpToHack(WSTAFF_DualFortify)
+
+ORG 0x3FA40
+jumpToHack(WSTAFF_DualStaffAI)
+
+ORG 0x78214
+jumpToHack(WSTAFF_StaffSpellAssoc)
+
+ORG 0x57FF8
+jumpToHack(WSTAFF_StaffSpellId)
+
+ORG 0x58858
+jumpToHack(WSTAFF_StaffClassAnim)
+
+ORG 0x57CC0
+jumpToHack(WSTAFF_StaffClassAnimUnique)
+
+ORG 0x57BAC
+jumpToHack(WSTAFF_ForceMapIfNoStaffAnim)
+POP
+
+#endif
