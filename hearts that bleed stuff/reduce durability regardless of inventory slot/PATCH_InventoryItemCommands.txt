@@ -5,8 +5,8 @@ TAG=#EVENT
 EA=Installer.event
 ALLOC_SIZE_HINT=0x120
 PATCHED_IF:$FGREP4 InventoryItemCommands.sig=0xF0 0xB5
-INFO=Adds six event commands for reducing an item's durability regardless of its inventory slot. Target a character ID, map coordinates, active/visiting unit, character ID in slot 1 or 2, or coordinates in slot B. Every matching item is reduced independently; exhausted items are removed. No engine hooks required.
-INFO.en=Adds six event commands for reducing an item's durability regardless of its inventory slot. Target a character ID, map coordinates, active/visiting unit, character ID in slot 1 or 2, or coordinates in slot B. Every matching item is reduced independently; exhausted items are removed. No engine hooks required.
+INFO=adds six event commands for reducing an item's durability regardless of its inventory slot: character ID, map coordinates, active/visiting unit and the low commands character ID in slot 1 or 2, or coordinates in slot B. every matching item is reduced independently and items which durability is reduced to 0 with the command will disappear from inventory entirely.
+INFO.en=adds six event commands for reducing an item's durability regardless of its inventory slot: character ID, map coordinates, active/visiting unit and the low commands character ID in slot 1 or 2, or coordinates in slot B. every matching item is reduced independently and items which durability is reduced to 0 with the command will disappear from inventory entirely.
 EVENTSCRIPT:1=40050100XX00000040050200YY00000040050300ZZ000000400D0000{$L1:InventoryItemCommands.sig}	Reduce durability regardless of inventory slot [XX:UNIT:Character ID] [YY:ITEM:Item ID] [ZZ:DECIMAL:Amount of durability to reduce]	{UNIT}
 EVENTSCRIPT:1.en=40050100XX00000040050200YY00000040050300ZZ000000400D0000{$L1:InventoryItemCommands.sig}	Reduce durability regardless of inventory slot [XX:UNIT:Character ID] [YY:ITEM:Item ID] [ZZ:DECIMAL:Amount of durability to reduce]	{UNIT}
 EVENTSCRIPT:2=40050B00XXXXYYYY40050300WW000000400DZZ01{$L1:InventoryItemCommands.sig}	Reduce durability regardless of inventory slot: unit at coordinates [XX:MAPX:X] [YY:MAPY:Y] [ZZ:ITEM:Item ID] [WW:DECIMAL:Amount of durability to reduce]	{UNIT}
@@ -19,4 +19,3 @@ EVENTSCRIPT:5=40050300YY000000400DXX04{$L1:InventoryItemCommands.sig}	Reduce dur
 EVENTSCRIPT:5.en=40050300YY000000400DXX04{$L1:InventoryItemCommands.sig}	Reduce durability regardless of inventory slot: unit in slot 2 [XX:ITEM:Item ID] [YY:DECIMAL:Amount of durability to reduce] (LOW)	{UNIT}
 EVENTSCRIPT:6=40050300YY000000400DXX01{$L1:InventoryItemCommands.sig}	Reduce durability regardless of inventory slot: unit coords in slot B [XX:ITEM:Item ID] [YY:DECIMAL:Amount of durability to reduce] (LOW)	{UNIT}
 EVENTSCRIPT:6.en=40050300YY000000400DXX01{$L1:InventoryItemCommands.sig}	Reduce durability regardless of inventory slot: unit coords in slot B [XX:ITEM:Item ID] [YY:DECIMAL:Amount of durability to reduce] (LOW)	{UNIT}
-
