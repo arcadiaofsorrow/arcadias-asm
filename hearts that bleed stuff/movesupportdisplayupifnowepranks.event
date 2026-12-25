@@ -3,19 +3,6 @@
 
 ALIGN 4
 CompactSupportRow:
-// ldr r4, =0x02003BFC
-// ldr r0, [r4, #12]
-// ldr r1, [r0, #40]
-// ldr r2, [r0, #44]
-// orrs r1, r2
-// movs r2, #6
-// cmp r1, #0
-// bne StoreRow
-// movs r2, #2
-// StoreRow:
-// str r2, [sp, #8]
-// ldr r3, =0x080876AD
-// bx r3
 SHORT 0x4C05 0x68E0 0x6A81 0x6AC2
 SHORT 0x4311 0x2206 0x2900 0xD100
 SHORT 0x2202 0x9202 0x4B01 0x4718
