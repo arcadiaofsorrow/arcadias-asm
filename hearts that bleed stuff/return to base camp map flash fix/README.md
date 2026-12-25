@@ -1,0 +1,1 @@
+this patch fixes a visual bug where when using 7743's return to base camp from preps patch, the map you're currently on preps for briefly flashes when selecting return to base option on the prep screen. now it just fades directly to black.
